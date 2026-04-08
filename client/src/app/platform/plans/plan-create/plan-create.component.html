@@ -1,0 +1,53 @@
+<div class="plan-create-container" style="position: relative;">
+    <h1 mat-dialog-title>{{ (isEdit ? 'platform.plans.edit' : 'platform.plans.create') | translate }}</h1>
+
+    <div mat-dialog-content [formGroup]="form">
+        <div class="form-row">
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>{{ 'platform.plans.name' | translate }}</mat-label>
+                <input matInput formControlName="name" required autocomplete="off">
+                <mat-error *ngIf="form.get('name').invalid">Name is required</mat-error>
+            </mat-form-field>
+        </div>
+
+        <div class="form-row">
+            <mat-form-field appearance="outline">
+                <mat-label>{{ 'platform.plans.maxProjects' | translate }}</mat-label>
+                <input matInput type="number" formControlName="maxProjects" required min="0">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>{{ 'platform.plans.maxTags' | translate }}</mat-label>
+                <input matInput type="number" formControlName="maxTags" required min="0">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>{{ 'platform.plans.maxDevices' | translate }}</mat-label>
+                <input matInput type="number" formControlName="maxDevices" required min="0">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>Max Views</mat-label>
+                <input matInput type="number" formControlName="maxViews" required min="0">
+            </mat-form-field>
+        </div>
+
+        <div class="form-row">
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Validity Duration (Days)</mat-label>
+                <input matInput type="number" formControlName="validityDays" required min="1">
+                <mat-hint>Default subscription duration in days (e.g. 365)</mat-hint>
+            </mat-form-field>
+        </div>
+    </div>
+
+    <div mat-dialog-actions align="end">
+        <button mat-button (click)="onCancel()" [disabled]="isLoading">{{ 'platform.common.cancel' | translate
+            }}</button>
+        <button mat-raised-button color="primary" (click)="onSave()" [disabled]="form.invalid || isLoading">
+            <mat-spinner *ngIf="isLoading" diameter="20"
+                style="display:inline-block; margin-right:5px; vertical-align:middle;"></mat-spinner>
+            {{ 'platform.common.save' | translate }}
+        </button>
+    </div>
+</div>

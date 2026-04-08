@@ -1,0 +1,123 @@
+<div class="platform-container">
+    <mat-toolbar class="platform-toolbar">
+        <div class="logo-area">
+            <span class="logo-text">XCADA</span>
+        </div>
+        <span class="spacer"></span>
+
+        <button mat-button [matMenuTriggerFor]="userMenu" class="user-menu-btn">
+            <mat-icon class="user-icon">account_circle</mat-icon>
+            <span class="user-name">{{currentUser?.fullName || currentUser?.username || 'User'}}</span>
+            <span class="user-role-badge" *ngIf="currentUser?.orgType">{{currentUser.orgType}}</span>
+            <mat-icon class="arrow-icon">arrow_drop_down</mat-icon>
+        </button>
+        <mat-menu #userMenu="matMenu" xPosition="before" class="user-menu-panel">
+            <!-- <button mat-menu-item>
+                <mat-icon>person</mat-icon>
+                <span>Profile</span>
+            </button>
+            <button mat-menu-item>
+                <mat-icon>settings</mat-icon>
+                <span>Settings</span>
+            </button> -->
+            <mat-divider></mat-divider>
+            <button mat-menu-item (click)="onLogout()">
+                <mat-icon>logout</mat-icon>
+                <span>Sign Out</span>
+            </button>
+        </mat-menu>
+    </mat-toolbar>
+
+    <mat-sidenav-container class="platform-sidenav-container">
+        <mat-sidenav mode="side" opened class="platform-sidenav">
+            <mat-nav-list>
+                <a mat-list-item routerLink="/platform/dashboard" routerLinkActive="active-link"
+                    *ngIf="!isClient && !isProjectUser">
+                    <mat-icon mat-list-icon>dashboard</mat-icon>
+                    <span mat-line>Dashboard</span>
+                </a>
+                <a mat-list-item routerLink="/platform/orgs" routerLinkActive="active-link" *ngIf="!isProjectUser">
+                    <mat-icon mat-list-icon>business</mat-icon>
+                    <span mat-line>Organizations</span>
+                </a>
+                <a mat-list-item routerLink="/platform/projects" routerLinkActive="active-link">
+                    <mat-icon mat-list-icon>folder</mat-icon>
+                    <span mat-line>Projects</span>
+                </a>
+                <a mat-list-item routerLink="/platform/users" routerLinkActive="active-link" *ngIf="!isProjectUser">
+                    <mat-icon mat-list-icon>people</mat-icon>
+                    <span mat-line>Users</span>
+                </a>
+                <a mat-list-item routerLink="/platform/subscriptions" routerLinkActive="active-link"
+                    *ngIf="!isProjectUser">
+                    <mat-icon mat-list-icon>card_membership</mat-icon>
+                    <span mat-line>Subscriptions</span>
+                </a>
+                <a mat-list-item routerLink="/platform/plans" routerLinkActive="active-link" *ngIf="isProvider">
+                    <mat-icon mat-list-icon>layers</mat-icon>
+                    <span mat-line>Plans</span>
+                </a>
+            </mat-nav-list>
+        </mat-sidenav>
+
+        <mat-sidenav mode="side" position="end" [opened]="isBroker || isClient" *ngIf="!isProvider"
+            class="capacity-sidenav">
+            <div class="capacity-widget" *ngIf="brokerCapacity">
+                <h3>My Resources</h3>
+                <div class="capacity-item">
+                    <div class="cap-label">
+                        <span>Projects</span>
+                        <span class="cap-val">{{brokerCapacity.used.projects}} /
+                            {{brokerCapacity.total.projects}}</span>
+                    </div>
+                    <mat-progress-bar mode="determinate"
+                        [value]="(brokerCapacity.used.projects / brokerCapacity.total.projects) * 100"></mat-progress-bar>
+                    <div class="cap-rem">{{brokerCapacity.remaining.projects}} Remaining</div>
+                </div>
+
+                <div class="capacity-item">
+                    <div class="cap-label">
+                        <span>Devices</span>
+                        <span class="cap-val">{{brokerCapacity.used.devices}} / {{brokerCapacity.total.devices}}</span>
+                    </div>
+                    <mat-progress-bar mode="determinate"
+                        [value]="(brokerCapacity.used.devices / brokerCapacity.total.devices) * 100"></mat-progress-bar>
+                    <div class="cap-rem">{{brokerCapacity.remaining.devices}} Remaining</div>
+                </div>
+
+                <div class="capacity-item">
+                    <div class="cap-label">
+                        <span>Tags</span>
+                        <span class="cap-val">{{brokerCapacity.used.tags}} / {{brokerCapacity.total.tags}}</span>
+                    </div>
+                    <mat-progress-bar mode="determinate"
+                        [value]="(brokerCapacity.used.tags / brokerCapacity.total.tags) * 100"></mat-progress-bar>
+                    <div class="cap-rem">{{brokerCapacity.remaining.tags}} Remaining</div>
+                </div>
+
+                <div class="capacity-item">
+                    <div class="cap-label">
+                        <span>Views</span>
+                        <span class="cap-val">{{brokerCapacity.used.views}} / {{brokerCapacity.total.views}}</span>
+                    </div>
+                    <mat-progress-bar mode="determinate"
+                        [value]="(brokerCapacity.used.views / brokerCapacity.total.views) * 100"></mat-progress-bar>
+                    <div class="cap-rem">{{brokerCapacity.remaining.views}} Remaining</div>
+                </div>
+
+                <button mat-icon-button (click)="loadCapacity()" matTooltip="Refresh Capacity" class="refresh-btn">
+                    <mat-icon>refresh</mat-icon>
+                </button>
+            </div>
+            <div *ngIf="!brokerCapacity" class="loading-cap">
+                Loading capacity...
+            </div>
+        </mat-sidenav>
+
+        <mat-sidenav-content class="platform-content">
+            <div class="content-wrapper">
+                <router-outlet></router-outlet>
+            </div>
+        </mat-sidenav-content>
+    </mat-sidenav-container>
+</div>

@@ -1,0 +1,39 @@
+Capacity:
+Org: paramenviro (d0824b85-1ed5-430c-8194-8297c5730cba) -> 
+null
+Org: rushil enterprises (89dbfba1-c3aa-47bf-9fda-d66ea9eedd3d) -> 
+null
+Org: Test Broker from Broker (8d13ee19-a6e7-4bfc-b539-5b14de62d17e) -> 
+null
+Org: TestBroker_1771416683811 (c8a3ab65-b319-4215-82d1-1546836bab66) -> 
+null
+Org: TestBroker_1771418040775 (6be598cf-b687-4513-9f99-d1380f01ff79) -> 
+null
+Org: TestBroker_1771418085141 (0b02ef0f-a98d-4a50-9c9c-cc90a986dada) -> 
+null
+Org: TestBroker_1771418636734 (3092b35e-87b1-4ef6-a511-3c0551d6bda4) -> 
+null
+Org: SubBrokerOf_TestBroker_1771418636734 (d8c0ee98-18fb-43f5-aa6b-00ce530e5421) -> 
+null
+Org: SubBrokerOf_TestBroker_1771418763825 (65011453-6525-411b-80be-b8149e6a9e11) -> 
+null
+Org: dikshith  (102ef760-709c-4604-99b9-ab0d4a07f34f) -> 
+{
+  "total": {
+    "projects": 10,
+    "tags": 150,
+    "devices": 30
+  },
+  "remaining": {
+    "remainingProjects": 0,
+    "remainingTags": 20,
+    "remainingDevices": 0
+  },
+  "used": {
+    "projects": 10,
+    "tags": 130,
+    "devices": 30
+  }
+}
+Org: TestBroker_1771421132217 (581e7ed3-e372-4ffe-85a4-10daa67ff79d) -> 
+null

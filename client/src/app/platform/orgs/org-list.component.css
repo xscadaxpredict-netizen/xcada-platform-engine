@@ -1,0 +1,227 @@
+/* Organization List - Premium Dark Theme */
+.list-container {
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.header-section h2 {
+    font-size: 2rem;
+    margin: 0;
+    background: linear-gradient(to right, #234063, #234063);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.table-container {
+    background-color: var(--fuxa-panel);
+    border-radius: 12px;
+    border: 1px solid var(--fuxa-border);
+    overflow: hidden;
+    box-shadow: var(--fuxa-shadow);
+}
+
+.toolbar {
+    padding: 16px;
+    display: flex;
+    gap: 16px;
+    background-color: rgba(30, 41, 59, 0.5);
+    border-bottom: 1px solid var(--fuxa-border);
+}
+
+.search-field {
+    flex: 1;
+    font-size: 0.9rem;
+}
+
+/* Table Styles - Inherits from Global but specific tweaks */
+table {
+    width: 100%;
+}
+
+.mat-row:hover {
+    background-color: var(--fuxa-panel-hover) !important;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-badge.active {
+    color: var(--fuxa-success);
+    background-color: rgba(16, 185, 129, 0.1);
+}
+
+.status-badge.suspended {
+    color: var(--fuxa-accent);
+    background-color: rgba(244, 63, 94, 0.1);
+}
+
+.plan-summary {
+    font-weight: 500;
+}
+
+.plan-summary.suspended {
+    color: var(--fuxa-accent);
+    font-style: italic;
+}
+
+/* Colors handled by global styles now, but safe to keep specific overrides if needed */
+
+/* Action Buttons */
+.action-btn {
+    color: var(--fuxa-text-secondary);
+}
+
+.action-btn:hover {
+    color: var(--fuxa-primary);
+    background-color: rgba(59, 130, 246, 0.1);
+}
+
+.delete-btn:hover {
+    color: var(--fuxa-accent);
+    background-color: rgba(244, 63, 94, 0.1);
+}
+
+/* Tree View specific (if used) */
+.tree-node {
+    color: var(--fuxa-text);
+}
+
+.tree-node:hover {
+    background-color: var(--fuxa-panel-hover);
+}
+
+/* --- Dialog Styles (Shared) --- */
+.org-content {
+    padding-top: 16px;
+}
+
+.detail-section {
+    margin-bottom: 24px;
+}
+
+.detail-section h4 {
+    color: var(--fuxa-text);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--fuxa-border);
+    padding-bottom: 8px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.detail-row .label {
+    color: var(--fuxa-text-secondary);
+}
+
+.detail-row .value {
+    color: var(--fuxa-text);
+    font-weight: 500;
+}
+
+/* Subscription Card in Dialog */
+.sub-card {
+    background-color: #f8fafc;
+    border: 1px solid var(--fuxa-border);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.sub-card.suspended {
+    border-color: var(--fuxa-accent);
+    background-color: #fef2f2;
+}
+
+.sub-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.plan-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--fuxa-primary);
+}
+
+.sub-status {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background-color: var(--fuxa-panel-hover);
+}
+
+.sub-status.active {
+    color: var(--fuxa-success);
+    background-color: rgba(16, 185, 129, 0.1);
+}
+
+.sub-status.suspended {
+    color: var(--fuxa-accent);
+    background-color: rgba(244, 63, 94, 0.1);
+}
+
+.sub-meta {
+    font-size: 0.85rem;
+    color: var(--fuxa-text-secondary);
+    margin-bottom: 12px;
+    display: flex;
+    gap: 16px;
+}
+
+.sub-limits {
+    display: flex;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: var(--fuxa-text);
+    background-color: var(--fuxa-bg);
+    padding: 8px;
+    border-radius: 6px;
+}
+
+.no-sub-banner {
+    padding: 16px;
+    text-align: center;
+    color: var(--fuxa-text-secondary);
+    background-color: var(--fuxa-bg);
+    border-radius: 8px;
+    border: 1px dashed var(--fuxa-border);
+}
+
+/* Badges for Dialog Title */
+/* Badges for Dialog Title */
+.type-badge {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    margin-left: 8px;
+    vertical-align: middle;
+    border: 1px solid #bae6fd;
+    font-weight: 600;
+}

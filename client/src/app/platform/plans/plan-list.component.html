@@ -1,0 +1,69 @@
+<div class="list-container">
+    <div class="header-section">
+        <div style="display: flex; align-items: center; gap: 16px;">
+            <button mat-icon-button routerLink="/platform/dashboard" matTooltip="Back to Dashboard">
+                <mat-icon>arrow_back</mat-icon>
+            </button>
+            <h2>{{'platform.plans.title' | translate}}</h2>
+        </div>
+        <button mat-raised-button color="primary" (click)="onCreatePlan()" *ngIf="isAdmin">
+            <mat-icon>add</mat-icon>
+            {{'platform.plans.create' | translate}}
+        </button>
+    </div>
+
+    <!-- Pricing Table Layout -->
+    <div class="pricing-container" *ngIf="!isLoading">
+        <div class="pricing-card" *ngFor="let plan of dataSource.data">
+            <div class="card-header">
+                <h3 class="plan-name">{{ plan.name }}</h3>
+                <div class="plan-price">
+                    <span class="currency">days</span>
+                    <span class="amount">{{ plan.validityDays }}</span>
+                </div>
+                <div class="plan-period">Validity</div>
+            </div>
+
+            <div class="card-body">
+                <ul class="features-list">
+                    <li>
+                        <mat-icon>check</mat-icon>
+                        <span><strong>{{ plan.maxProjects }}</strong> Projects</span>
+                    </li>
+                    <li>
+                        <mat-icon>check</mat-icon>
+                        <span><strong>{{ plan.maxTags }}</strong> Tags</span>
+                    </li>
+                    <li>
+                        <mat-icon>check</mat-icon>
+                        <span><strong>{{ plan.maxDevices }}</strong> Devices</span>
+                    </li>
+                    <li>
+                        <mat-icon>check</mat-icon>
+                        <span><strong>{{ plan.maxViews || 0 }}</strong> Views</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card-footer" *ngIf="isAdmin">
+                <div class="action-buttons">
+                    <button mat-icon-button class="edit-btn" (click)="onEditPlan(plan)" matTooltip="Edit">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-icon-button color="warn" class="delete-btn" (click)="onDeletePlan(plan)"
+                        matTooltip="Delete">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </div>
+            <!-- Placeholder for Subscribe button for non-admins if needed later -->
+            <!-- <div class="card-footer" *ngIf="!isAdmin">
+                <button mat-raised-button color="primary" class="subscribe-btn">Subscribe</button>
+             </div> -->
+        </div>
+    </div>
+
+    <div *ngIf="isLoading" class="loading-shade">
+        <mat-spinner diameter="40"></mat-spinner>
+    </div>
+</div>

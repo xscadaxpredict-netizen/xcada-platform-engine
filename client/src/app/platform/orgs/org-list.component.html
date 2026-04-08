@@ -1,0 +1,100 @@
+<div class="list-container">
+    <div class="header-section">
+        <div style="display: flex; align-items: center; gap: 16px;">
+            <button mat-icon-button routerLink="/platform/dashboard" matTooltip="Back to Dashboard">
+                <mat-icon>arrow_back</mat-icon>
+            </button>
+            <h2>{{'platform.orgs.title' | translate}}</h2>
+        </div>
+        <button mat-raised-button color="primary" (click)="onAddOrganization()" *ngIf="canCreateOrg">
+            <mat-icon>add</mat-icon>
+            {{'platform.orgs.add' | translate}}
+        </button>
+    </div>
+
+    <div class="table-container">
+        <!-- Optional Toolbar/filter area could go here -->
+
+        <mat-table #table [dataSource]="dataSource" matSort>
+
+            <ng-container matColumnDef="name">
+                <mat-header-cell *matHeaderCellDef mat-sort-header> {{'platform.orgs.name' | translate}}
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                    <span class="org-name-text">{{element.name}}</span>
+                    <span *ngIf="element.id === currentOrgId" class="you-badge">{{ 'platform.orgs.you' | translate
+                        }}</span>
+                </mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="type">
+                <mat-header-cell *matHeaderCellDef mat-sort-header> {{'platform.orgs.type' | translate}}
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                    <span class="type-badge">{{ element.type }}</span>
+                </mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="status">
+                <mat-header-cell *matHeaderCellDef mat-sort-header> {{'platform.orgs.status' | translate}}
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                    <span class="status-badge" [class.active]="element.status === 'active'"
+                        [class.suspended]="element.status === 'suspended'">
+                        {{ element.status }}
+                    </span>
+                </mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="parent">
+                <mat-header-cell *matHeaderCellDef> {{'platform.orgs.parent' | translate}} </mat-header-cell>
+                <mat-cell *matCellDef="let element"> {{ element.parentOrg?.name || '-' }} </mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="subscription">
+                <mat-header-cell *matHeaderCellDef> Subscription </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                    <ng-container *ngIf="getActiveSubscription(element) as sub; else assignBtn">
+                        <span class="plan-summary" [class.suspended]="sub.status === 'suspended'"
+                            [class.custom-plan]="isCustomPlan(sub)">
+                            {{ getPlanName(sub) }}
+                        </span>
+                    </ng-container>
+                    <ng-template #assignBtn>
+                        <button mat-icon-button class="action-btn" (click)="onAssignSubscription(element)"
+                            matTooltip="Assign Plan">
+                            <mat-icon>add_circle</mat-icon>
+                        </button>
+                    </ng-template>
+                </mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+                <mat-header-cell *matHeaderCellDef></mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                    <button mat-icon-button class="action-btn" (click)="onViewDetails(element)"
+                        matTooltip="View Details">
+                        <mat-icon>visibility</mat-icon>
+                    </button>
+                    <!-- Actions available to Provider OR Broker (for their own children) -->
+                    <ng-container *ngIf="isProvider || element.parentOrgId === currentOrgId">
+                        <button mat-icon-button class="action-btn" (click)="onEditOrg(element)" matTooltip="Edit">
+                            <mat-icon>edit</mat-icon>
+                        </button>
+                        <button mat-icon-button class="delete-btn" (click)="onDeleteOrg(element)" matTooltip="Delete">
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                    </ng-container>
+                </mat-cell>
+            </ng-container>
+
+            <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+            <mat-row *matRowDef="let element; columns: displayedColumns;"></mat-row>
+
+        </mat-table>
+
+        <div *ngIf="isLoading" class="loading-shade">
+            <mat-spinner diameter="40"></mat-spinner>
+        </div>
+    </div>
+</div>

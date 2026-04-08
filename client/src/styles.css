@@ -1,0 +1,270 @@
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
+
+/* Platform Engine - AWS Enterprise Theme */
+:root {
+    /* Base Palette - AWS Console Gray */
+    --fuxa-bg: #f2f3f3;
+    /* Main Background */
+    --fuxa-panel: #ffffff;
+    /* Cards/Panels - White */
+    --fuxa-panel-hover: #fafafa;
+    /* Hover state - Very light gray */
+
+    /* Header & Navigation */
+    --fuxa-header-bg: #232f3e;
+    /* Squid Ink (AWS Dark Blue) */
+    --fuxa-header-color: #ffffff;
+
+    /* Typography */
+    --fuxa-text: #16191f;
+    /* AWS Dark Gray (High Legibility) */
+    --fuxa-text-secondary: #545b64;
+    /* AWS Medium Gray */
+    --fuxa-text-accent: #0073bb;
+    /* Link/Action Blue */
+
+    /* Accents & Status */
+    --fuxa-primary: #ec7211;
+    /* AWS Orange */
+    --fuxa-primary-hover: #eb5f07;
+    --fuxa-accent: #d13212;
+    /* Error Red */
+    --fuxa-success: #1d8102;
+    /* Success Green */
+    --fuxa-warning: #ff9900;
+    /* Warning Orange */
+
+    /* Borders & Separators */
+    --fuxa-border: #d5dbdb;
+    /* AWS Border Gray */
+
+    /* Shadows */
+    --fuxa-shadow: 0 1px 1px 0 rgba(0, 28, 36, 0.3), 1px 1px 1px 0 rgba(0, 28, 36, 0.15);
+    /* Subtle shadow */
+    --fuxa-shadow-lg: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Inter', Roboto, "Helvetica Neue", sans-serif;
+    background-color: var(--fuxa-bg);
+    color: var(--fuxa-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Layout Helpers --- */
+.header-panel {
+    background-color: var(--fuxa-header-bg);
+    color: var(--fuxa-header-color);
+    padding: 0 24px;
+    height: 64px;
+    /* Increased height for modern look */
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    border-bottom: 1px solid var(--fuxa-border);
+    box-shadow: var(--fuxa-shadow);
+    z-index: 10;
+    position: relative;
+    justify-content: space-between;
+}
+
+.work-panel {
+    padding: 24px;
+    background-color: var(--fuxa-bg);
+    height: calc(100% - 64px);
+    overflow: auto;
+}
+
+.dashboard-shell {
+    height: 100%;
+}
+
+/* --- Typography Utilities --- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0 0 16px 0;
+    color: var(--fuxa-text);
+    font-weight: 600;
+}
+
+p,
+span,
+div {
+    color: inherit;
+}
+
+/* --- Material Overrides for Dark Theme --- */
+
+/* Cards */
+.mat-card {
+    background-color: var(--fuxa-panel) !important;
+    color: var(--fuxa-text) !important;
+    border: 1px solid var(--fuxa-border);
+    border-radius: 8px !important;
+    box-shadow: var(--fuxa-shadow) !important;
+}
+
+.mat-card:hover {
+    box-shadow: var(--fuxa-shadow-lg) !important;
+    border-color: var(--fuxa-text-accent);
+}
+
+.mat-card-header-text {
+    margin-left: 0 !important;
+}
+
+.mat-card-title {
+    color: var(--fuxa-text) !important;
+    font-size: 1.1rem !important;
+    margin-bottom: 0 !important;
+    font-weight: 700 !important;
+}
+
+/* Buttons */
+.mat-raised-button.mat-primary {
+    background-color: #234063 !important;
+    /* User requested dark blue theme */
+    color: white !important;
+    border-radius: 4px !important;
+    /* AWS style: smaller radius */
+    font-weight: 700;
+    box-shadow: none !important;
+    border: 1px solid #1a2f4d !important;
+}
+
+.mat-raised-button.mat-primary:hover {
+    background-color: #2c507c !important;
+    /* Slightly lighter blue for hover */
+}
+
+/* Tables (Native & Flex) */
+table.mat-table,
+mat-table {
+    background-color: var(--fuxa-panel) !important;
+    border: 1px solid var(--fuxa-border);
+    border-radius: 0px;
+    /* AWS: sharper corners */
+    overflow: hidden;
+}
+
+th.mat-header-cell,
+mat-header-cell {
+    background-color: #fafafa !important;
+    /* Very light gray header */
+    color: var(--fuxa-text-secondary) !important;
+    border-bottom: 2px solid var(--fuxa-border) !important;
+    font-weight: 700 !important;
+    text-transform: none !important;
+    /* AWS: Normal case headers */
+    font-size: 0.875rem;
+}
+
+td.mat-cell,
+mat-cell {
+    color: var(--fuxa-text) !important;
+    border-bottom: 1px solid var(--fuxa-border) !important;
+}
+
+tr.mat-row:hover,
+mat-row:hover {
+    background-color: #f2f8fd !important;
+    /* Light blue hover */
+    cursor: pointer;
+}
+
+/* Form Fields */
+.mat-form-field-appearance-outline .mat-form-field-outline {
+    color: var(--fuxa-border) !important;
+}
+
+.mat-form-field-appearance-outline .mat-form-field-outline-thick {
+    color: var(--fuxa-text-accent) !important;
+}
+
+.mat-form-field-label {
+    color: var(--fuxa-text-secondary) !important;
+}
+
+.mat-input-element {
+    color: var(--fuxa-text) !important;
+    caret-color: var(--fuxa-text-accent) !important;
+}
+
+.mat-form-field-appearance-outline.mat-focused .mat-form-field-label {
+    color: var(--fuxa-text-accent) !important;
+}
+
+/* Dialogs */
+.mat-dialog-container {
+    background-color: var(--fuxa-panel) !important;
+    color: var(--fuxa-text) !important;
+    border: 1px solid var(--fuxa-border);
+    border-radius: 8px !important;
+    box-shadow: var(--fuxa-shadow-lg) !important;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.status-badge.active {
+    background-color: #f0fdf4;
+    color: #15803d;
+    /* Dark Green text for readability */
+    border: 1px solid #bbb;
+}
+
+.status-badge.suspended,
+.status-badge.inactive {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #ef4444;
+}
+
+.status-badge.pending {
+    background-color: #fffbeb;
+    color: #b45309;
+    border: 1px solid #f59e0b;
+}
+
+/* Loading Shade */
+.loading-shade {
+    background: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--fuxa-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--fuxa-border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--fuxa-text-secondary);
+}

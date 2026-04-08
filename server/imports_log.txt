@@ -1,0 +1,89 @@
+﻿Testing Core Modules...
+express OK
+cors OK
+http OK
+socket.io OK
+path OK
+dotenv OK
+Testing App Modules...
+auth.controller OK
+jwt.middleware OK
+[dotenv@17.2.3] injecting env (0) from .env -- tip: ΓÜÖ∩╕Å  override existing env vars with { override: true }
+node : Import 
+failed: Cannot find 
+module 'C:\Users\user
+\Desktop\new platform
+build\platform-engine
+\platform-engine\serv
+er\node_modules\@xplb
+s\rbac\dist\src\index
+.js'
+At line:1 char:1
++ node 
+test-imports.js 2>&1 
+| Out-File -FilePath 
+imports_log.txt 
+-Encod ...
++ ~~~~~~~~~~~~~~~~~~~
+~~~~~~
+    + CategoryInfo   
+           : NotSpe  
+  cified: (Import    
+ failed: ...t\src    
+\index.js':Strin    
+g) [], RemoteExc    
+eption
+    + FullyQualified 
+   ErrorId : Native  
+  CommandError
+ 
+Error: Cannot find 
+module 'C:\Users\user
+\Desktop\new platform
+build\platform-engine
+\platform-engine\serv
+er\node_modules\@xplb
+s\rbac\dist\src\index
+.js'
+    at 
+createEsmNotFoundErr 
+(node:internal/module
+s/cjs/loader:1177:15)
+    at finalizeEsmRes
+olution (node:interna
+l/modules/cjs/loader:
+1165:15)
+    at 
+resolveExports (node:
+internal/modules/cjs/
+loader:590:14)
+    at 
+Module._findPath (nod
+e:internal/modules/cj
+s/loader:664:31)
+    at Module._resolv
+eFilename (node:inter
+nal/modules/cjs/loade
+r:1126:27)
+    at Module._load (
+node:internal/modules
+/cjs/loader:981:27)
+    at 
+Module.require (node:
+internal/modules/cjs/
+loader:1231:19)
+    at require (node:
+internal/modules/help
+ers:177:18)
+    at 
+Object.<anonymous> (C
+:\Users\user\Desktop\
+new platformbuild\pla
+tform-engine\platform
+-engine\server\src\co
+re\rbac\rbac.service.
+js:4:56)
+    at 
+Module._compile (node
+:internal/modules/cjs
+/loader:1364:14)

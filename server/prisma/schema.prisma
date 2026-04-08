@@ -1,0 +1,218 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./platform.db"
+}
+
+model User {
+  id                Int                    @id @default(autoincrement())
+  username          String                 @unique
+  fullName          String?
+  password          String
+  info              String                 @default("")
+  createdAt         DateTime               @default(now())
+  orgId             String?
+  userType          String                 @default("platform")
+  email             String?                @unique
+  passwordHash      String?
+  status            String                 @default("active")
+  projects          Project[]              @relation("UserProjects")
+  organization      Organization?          @relation(fields: [orgId], references: [id])
+  groups            UserGroup[]
+  modules           UserModule[]
+  modulePermissions UserModulePermission[]
+  projectUsers      ProjectUser[]
+}
+
+model Organization {
+  id            String            @id @default(uuid())
+  name          String
+  type          String
+  parentOrgId   String?
+  status        String            @default("active")
+  createdAt     DateTime          @default(now())
+  subscriptions OrgSubscription[]
+  parentOrg     Organization?     @relation("OrgHierarchy", fields: [parentOrgId], references: [id])
+  childOrgs     Organization[]    @relation("OrgHierarchy")
+  projects      Project[]
+  users         User[]
+}
+
+model Group {
+  id                Int                     @id @default(autoincrement())
+  name              String                  @unique
+  un                Int?
+  super_un          Int?
+  GroupPermissions  GroupJunction[]
+  modulePermissions GroupModulePermission[]
+  users             UserGroup[]
+  projectUsers      ProjectUser[]
+}
+
+model GroupPermission {
+  id             Int             @id @default(autoincrement())
+  name           String          @unique
+  groupJunctions GroupJunction[]
+}
+
+model GroupJunction {
+  id                Int             @id @default(autoincrement())
+  groupId           Int
+  GroupPermissionId Int
+  GroupPermission   GroupPermission @relation(fields: [GroupPermissionId], references: [id], onDelete: Cascade)
+  group             Group           @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, GroupPermissionId])
+}
+
+model Module {
+  id               Int                     @id @default(autoincrement())
+  name             String                  @unique
+  un               Int?
+  super_un         Int?
+  groupPermissions GroupModulePermission[]
+  permissions      ModuleJunction[]
+  userLinks        UserModule[]
+  userPermissions  UserModulePermission[]
+}
+
+model ModulePermission {
+  id         Int                     @id @default(autoincrement())
+  name       String                  @unique
+  groupLinks GroupModulePermission[]
+  userLinks  UserModulePermission[]
+  modules    ModuleJunction[]
+}
+
+model ModuleJunction {
+  id           Int              @id @default(autoincrement())
+  moduleId     Int
+  permissionId Int
+  permission   ModulePermission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  module       Module           @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+
+  @@unique([moduleId, permissionId])
+}
+
+model UserModule {
+  id       Int     @id @default(autoincrement())
+  userId   Int
+  moduleId Int
+  un       BigInt?
+  super_un BigInt?
+  module   Module  @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  user     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, moduleId])
+}
+
+model UserGroup {
+  id      Int   @id @default(autoincrement())
+  userId  Int
+  groupId Int
+  group   Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user    User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, groupId])
+}
+
+model UserModulePermission {
+  id           Int              @id @default(autoincrement())
+  userId       Int
+  moduleId     Int
+  permissionId Int
+  permission   ModulePermission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  module       Module           @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, moduleId, permissionId])
+}
+
+model GroupModulePermission {
+  id           Int              @id @default(autoincrement())
+  groupId      Int
+  moduleId     Int
+  permissionId Int
+  permission   ModulePermission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  module       Module           @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  group        Group            @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, moduleId, permissionId])
+}
+
+model SubscriptionPlan {
+  id            String            @id @default(uuid())
+  name          String            @unique
+  maxProjects   Int
+  maxTags       Int
+  maxDevices    Int
+  maxViews      Int               @default(0)
+  validityDays  Int               @default(365)
+  featuresJson  String?
+  subscriptions OrgSubscription[]
+}
+
+model OrgSubscription {
+  id                  String           @id @default(uuid())
+  orgId               String
+  planId              String
+  startAt             DateTime
+  endAt               DateTime
+  status              String
+  usedProjects        Int              @default(0)
+  usedTags            Int              @default(0)
+  usedDevices         Int              @default(0)
+  usedViews           Int              @default(0)
+  assignedMaxProjects Int?
+  assignedMaxTags     Int?
+  assignedMaxDevices  Int?
+  assignedMaxViews    Int?
+  createdAt           DateTime         @default(now())
+  plan                SubscriptionPlan @relation(fields: [planId], references: [id])
+  organization        Organization     @relation(fields: [orgId], references: [id])
+}
+
+model Project {
+  id           String            @id @default(uuid())
+  orgId        String
+  name         String
+  createdBy    Int
+  status       String
+  maxTags      Int               @default(0)
+  maxDevices   Int               @default(0)
+  maxViews     Int               @default(2)
+  usedTags     Int               @default(0)
+  usedDevices  Int               @default(0)
+  usedViews    Int               @default(0)
+  createdAt    DateTime          @default(now())
+  user         User              @relation("UserProjects", fields: [createdBy], references: [id])
+  organization Organization      @relation(fields: [orgId], references: [id])
+  databases    ProjectDatabase[]
+  projectUsers ProjectUser[]
+}
+
+model ProjectDatabase {
+  id        String  @id @default(uuid())
+  projectId String
+  dbType    String
+  dbPath    String
+  project   Project @relation(fields: [projectId], references: [id])
+
+  @@unique([projectId, dbType])
+}
+
+model ProjectUser {
+  id        Int    @id @default(autoincrement())
+  projectId String
+  userId    Int
+  groupId   Int?
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  group   Group?  @relation(fields: [groupId], references: [id])
+
+  @@unique([projectId, userId])
+}

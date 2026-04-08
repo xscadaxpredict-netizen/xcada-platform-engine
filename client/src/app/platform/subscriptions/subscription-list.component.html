@@ -1,0 +1,82 @@
+<div class="list-container">
+    <div class="header-section">
+        <div style="display: flex; align-items: center; gap: 16px;">
+            <button mat-icon-button routerLink="/platform/dashboard" matTooltip="Back to Dashboard">
+                <mat-icon>arrow_back</mat-icon>
+            </button>
+            <h2>{{'platform.subscriptions.title' | translate}}</h2>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <mat-table #table [dataSource]="dataSource" matSort>
+            <ng-container matColumnDef="organization">
+                <mat-header-cell *matHeaderCellDef mat-sort-header> {{'platform.subscriptions.org' | translate}}
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                    <span class="org-name">{{element.organization?.name}}</span>
+                </mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="plan">
+                <mat-header-cell *matHeaderCellDef mat-sort-header> {{'platform.subscriptions.plan' | translate}}
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                    <span class="plan-badge" [class.custom-plan]="isCustomPlan(element)">
+                        {{getPlanName(element)}}
+                    </span>
+                </mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="usage">
+                <mat-header-cell *matHeaderCellDef> {{'platform.subscriptions.usage' | translate}} </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                    <div class="usage-stats-cell">
+                        <div class="usage-item" matTooltip="Projects">
+                            <mat-icon>folder</mat-icon>
+                            <span>{{element.usedProjects}}/{{getMaxProjects(element)}}</span>
+                        </div>
+                        <div class="usage-item" matTooltip="Tags">
+                            <mat-icon>label</mat-icon>
+                            <span>{{element.usedTags}}/{{getMaxTags(element)}}</span>
+                        </div>
+                        <div class="usage-item" matTooltip="Devices">
+                            <mat-icon>devices_other</mat-icon>
+                            <span>{{element.usedDevices || 0}}/{{getMaxDevices(element)}}</span>
+                        </div>
+                        <div class="usage-item" matTooltip="Views">
+                            <mat-icon>visibility</mat-icon>
+                            <span>{{element.usedViews || 0}}/{{getMaxViews(element)}}</span>
+                        </div>
+                    </div>
+                </mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="period">
+                <mat-header-cell *matHeaderCellDef> {{'platform.subscriptions.period' | translate}} </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                    <span class="period-text">{{element.startAt | date:'mediumDate'}} - {{element.endAt |
+                        date:'mediumDate'}}</span>
+                </mat-cell>
+            </ng-container>
+
+            <ng-container matColumnDef="status">
+                <mat-header-cell *matHeaderCellDef mat-sort-header> {{'platform.subscriptions.status' | translate}}
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                    <span class="status-badge" [class.active]="element.status === 'active'"
+                        [class.suspended]="element.status === 'suspended'">
+                        {{element.status | titlecase}}
+                    </span>
+                </mat-cell>
+            </ng-container>
+
+            <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+            <mat-row *matRowDef="let row; columns: displayedColumns;" class="element-row"></mat-row>
+        </mat-table>
+
+        <div *ngIf="isLoading" class="loading-shade">
+            <mat-spinner diameter="40"></mat-spinner>
+        </div>
+    </div>
+</div>

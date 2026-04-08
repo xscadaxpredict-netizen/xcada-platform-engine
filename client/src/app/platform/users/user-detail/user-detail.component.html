@@ -1,0 +1,110 @@
+<div class="user-detail-container">
+    <!-- Header -->
+    <div class="header-panel">
+        <div class="title">{{ (isEdit ? 'platform.users.editUser' : 'platform.users.addUser') | translate }}</div>
+    </div>
+
+    <div class="toolbar">
+        <button mat-button class="action-btn cancel" (click)="onCancel()">{{ 'platform.common.cancel' | translate
+            }}</button>
+        <button mat-raised-button class="action-btn save" (click)="onSave()" [disabled]="form.invalid || isLoading">
+            {{ 'platform.common.save' | translate }}
+        </button>
+    </div>
+
+    <div class="content-panel" *ngIf="!isLoading">
+        <form [formGroup]="form">
+            <div class="top-grid">
+
+                <!-- LEFT COLUMN: User Details & Org -->
+                <div class="form-card">
+                    <div class="section-title">{{ 'platform.users.basicInfo' | translate }}</div>
+
+                    <div class="form-row">
+                        <mat-form-field appearance="outline" class="fuxa-input full-width">
+                            <mat-label>{{ 'platform.users.username' | translate }}</mat-label>
+                            <input matInput formControlName="username" required>
+                            <mat-error *ngIf="form.get('username').invalid">{{ 'platform.common.required' | translate
+                                }}</mat-error>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="form-row">
+                        <mat-form-field appearance="outline" class="fuxa-input full-width">
+                            <mat-label>{{ 'platform.users.fullname' | translate }}</mat-label>
+                            <input matInput formControlName="fullname" required>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="form-row password-row">
+                        <mat-form-field appearance="outline" class="fuxa-input full-width">
+                            <mat-label>{{ 'platform.users.password' | translate }}</mat-label>
+                            <input matInput [type]="showPassword ? 'text' : 'password'" formControlName="password">
+                            <mat-icon matSuffix (click)="showPassword = !showPassword" class="password-toggle">
+                                {{ showPassword ? 'visibility' : 'visibility_off' }}
+                            </mat-icon>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="form-row">
+                        <mat-form-field appearance="outline" class="fuxa-input full-width">
+                            <mat-label>{{ 'platform.users.confirmPassword' | translate }}</mat-label>
+                            <input matInput type="password" formControlName="confirmPassword">
+                        </mat-form-field>
+                    </div>
+
+                    <div class="form-row mt-20">
+                        <div class="section-title">{{ 'platform.users.organization' | translate }}</div>
+                        <mat-form-field appearance="outline" class="fuxa-input full-width">
+                            <mat-label>{{ 'platform.users.selectOrg' | translate }}</mat-label>
+                            <mat-select formControlName="orgId" required>
+                                <mat-option *ngFor="let org of organizations" [value]="org.id">
+                                    {{ org.name }} <span class="type-hint">({{ org.type }})</span>
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: Groups (Checkboxes) -->
+                <div class="form-card" *ngIf="!isPlatformUser()">
+                    <div class="section-title">{{ 'platform.users.groups' | translate }}</div>
+                    <div class="groups-list">
+                        <mat-selection-list formControlName="groups">
+                            <mat-list-option *ngFor="let group of groups" [value]="group.id" checkboxPosition="before">
+                                {{ group.name }}
+                            </mat-list-option>
+                        </mat-selection-list>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- BOTTOM SECTION: Module Permissions (Chips) -->
+            <div class="permissions-card" *ngIf="!isPlatformUser()">
+                <div class="section-title">
+                    {{ 'platform.users.permissionPreview' | translate }}
+                    <mat-spinner *ngIf="isLoadingPermissions" diameter="20" class="inline-spinner"></mat-spinner>
+                </div>
+
+                <div class="module-list">
+                    <div class="module-row" *ngFor="let m of modules">
+                        <div class="module-name">{{ m.name }}</div>
+                        <div class="chip-group">
+                            <div class="chip" *ngFor="let p of m.available" [class.active]="isPermissionActive(m.id, p)"
+                                (click)="togglePermission(m.id, p)">
+                                {{getPermissionLabel(p)}}
+                                <span *ngIf="isGroupPermission(m.id, p)"
+                                    style="margin-left: 4px; font-size: 10px;">(G)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div *ngIf="modules.length === 0" class="no-data">
+                        {{ 'platform.users.noPermissions' | translate }}
+                    </div>
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>

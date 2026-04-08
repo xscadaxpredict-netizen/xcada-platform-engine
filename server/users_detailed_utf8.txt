@@ -1,0 +1,9 @@
+Users:
+- Username: provider_admin, Role: provider, Org: Provider Org (aa6d6b6a-9f91-425d-9db1-80365079038c), ID: 10
+- Username: admin, Role: provider, Org: Provider Org (aa6d6b6a-9f91-425d-9db1-80365079038c), ID: 42
+- Username: shashank, Role: broker, Org: paramenviro (d0824b85-1ed5-430c-8194-8297c5730cba), ID: 49
+- Username: rushil, Role: broker, Org: rushil enterprises (89dbfba1-c3aa-47bf-9fda-d66ea9eedd3d), ID: 50
+- Username: broker_1771421132217, Role: broker, Org: TestBroker_1771421132217 (581e7ed3-e372-4ffe-85a4-10daa67ff79d), ID: 75
+- Username: user_of_broker_1771421132217, Role: broker, Org: TestBroker_1771421132217 (581e7ed3-e372-4ffe-85a4-10daa67ff79d), ID: 76
+- Username: ikea, Role: client, Org: kohli (9f19036d-a698-4f79-be37-97af8c46a49b), ID: 78
+- Username: shiva, Role: broker, Org: dikshith  (102ef760-709c-4604-99b9-ab0d4a07f34f), ID: 79

@@ -1,0 +1,174 @@
+<div class="dialog-header flex justify-between items-center mb-4">
+    <h2 mat-dialog-title class="!mb-0">{{ project.name }} - Details & Users</h2>
+    <button mat-icon-button (click)="onClose()">
+        <mat-icon>close</mat-icon>
+    </button>
+</div>
+
+<mat-dialog-content class="mat-typography">
+    <div class="project-info mb-6 bg-gray-50 p-4 rounded-lg">
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <p class="text-sm text-gray-500 mb-1">Status</p>
+                <span class="status-badge" [ngClass]="project.status">{{ project.status | uppercase }}</span>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500 mb-1">Created At</p>
+                <p class="font-medium">{{ project.createdAt | date:'mediumDate' }}</p>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500 mb-1">Tags Usage</p>
+                <div class="flex items-center gap-2">
+                    <mat-progress-bar mode="determinate" [value]="(project.usedTags / project.maxTags) * 100 || 0"
+                        class="flex-1"></mat-progress-bar>
+                    <span class="text-xs">{{ project.usedTags || 0 }} / {{ project.maxTags || 0 }}</span>
+                </div>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500 mb-1">Devices Usage</p>
+                <div class="flex items-center gap-2">
+                    <mat-progress-bar mode="determinate" [value]="(project.usedDevices / project.maxDevices) * 100 || 0"
+                        color="accent" class="flex-1"></mat-progress-bar>
+                    <span class="text-xs">{{ project.usedDevices || 0 }} / {{ project.maxDevices || 0 }}</span>
+                </div>
+            </div>
+            <div>
+                <p class="text-sm text-gray-500 mb-1">Views Usage</p>
+                <div class="flex items-center gap-2">
+                    <mat-progress-bar mode="determinate" [value]="(project.usedViews / project.maxViews) * 100 || 0"
+                        color="primary" class="flex-1"></mat-progress-bar>
+                    <span class="text-xs">{{ project.usedViews || 0 }} / {{ project.maxViews || 0 }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add User Section -->
+    <mat-card class="mb-6 shadow-sm border border-gray-100">
+        <mat-card-header>
+            <mat-card-subtitle>
+                <div class="flex justify-between items-center w-full">
+                    <span>Add Project User</span>
+                    <mat-button-toggle-group [(ngModel)]="userSelectionMode" name="fontStyle" aria-label="Font Style"
+                        class="h-8">
+                        <mat-button-toggle value="create" class="text-xs px-2">Create New</mat-button-toggle>
+                        <mat-button-toggle value="existing" class="text-xs px-2">Select Existing</mat-button-toggle>
+                    </mat-button-toggle-group>
+                </div>
+            </mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content class="pt-4">
+
+            <!-- Create New User Form -->
+            <form [formGroup]="addUserForm" (ngSubmit)="onAddUser()" class="flex flex-col gap-4 mt-2"
+                *ngIf="userSelectionMode === 'create'">
+                <div class="flex gap-4 items-start">
+                    <mat-form-field appearance="outline" class="flex-1">
+                        <mat-label>Username</mat-label>
+                        <input matInput formControlName="username" placeholder="johndoe">
+                        <mat-error *ngIf="addUserForm.get('username').hasError('required')">Username is
+                            required</mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="flex-1">
+                        <mat-label>Email (Optional)</mat-label>
+                        <input matInput formControlName="email" placeholder="user@example.com">
+                        <mat-error *ngIf="addUserForm.get('email').hasError('email')">Invalid email format</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="flex gap-4 items-start">
+                    <mat-form-field appearance="outline" class="flex-1">
+                        <mat-label>Full Name</mat-label>
+                        <input matInput formControlName="fullName" placeholder="John Doe">
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="flex-1">
+                        <mat-label>Password</mat-label>
+                        <input matInput type="password" formControlName="password" placeholder="******">
+                        <mat-error *ngIf="addUserForm.get('password').hasError('required')">Password is
+                            required</mat-error>
+                        <mat-error *ngIf="addUserForm.get('password').hasError('minlength')">Minimum 6
+                            characters</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="flex justify-end">
+                    <button mat-raised-button color="primary" type="submit"
+                        [disabled]="addUserForm.invalid || isAddingUser" class="mt-2 h-[56px]">
+                        <mat-spinner diameter="20" *ngIf="isAddingUser" class="mr-2"></mat-spinner>
+                        Create User
+                    </button>
+                </div>
+            </form>
+
+            <!-- Select Existing User Form -->
+            <div class="flex flex-col gap-4 mt-2" *ngIf="userSelectionMode === 'existing'">
+                <div class="flex gap-4 items-start">
+                    <mat-form-field appearance="outline" class="flex-1">
+                        <mat-label>Select Project User</mat-label>
+                        <mat-select [(ngModel)]="selectedExistingUserId">
+                            <mat-option *ngFor="let user of getAvailableExistingUsers()" [value]="user.id">
+                                {{ user.fullname || user.username }} {{ user.email ? '(' + user.email + ')' : '' }}
+                            </mat-option>
+                            <mat-option disabled *ngIf="getAvailableExistingUsers().length === 0">
+                                No unassigned project users available
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+
+                <div class="flex justify-end">
+                    <button mat-raised-button color="primary" (click)="onAddUser()"
+                        [disabled]="!selectedExistingUserId || isAddingUser" class="mt-2 h-[56px]">
+                        <mat-spinner diameter="20" *ngIf="isAddingUser" class="mr-2"></mat-spinner>
+                        Assign User
+                    </button>
+                </div>
+            </div>
+
+        </mat-card-content>
+    </mat-card>
+
+    <!-- Users Table -->
+    <h3 class="text-lg font-medium mb-2">Project Users</h3>
+
+    <div class="table-container border rounded-lg overflow-hidden">
+        <div class="loading-shade" *ngIf="isLoading">
+            <mat-spinner diameter="40"></mat-spinner>
+        </div>
+
+        <table mat-table [dataSource]="usersDataSource">
+            <ng-container matColumnDef="name">
+                <th mat-header-cell *matHeaderCellDef> Name </th>
+                <td mat-cell *matCellDef="let row">
+                    <div class="font-medium">{{ row.user?.fullName || row.user?.username }}</div>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="email">
+                <th mat-header-cell *matHeaderCellDef> Email </th>
+                <td mat-cell *matCellDef="let row"> {{ row.user?.email }} </td>
+            </ng-container>
+
+
+
+            <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef class="text-right"></th>
+                <td mat-cell *matCellDef="let row" class="text-right">
+                    <button mat-icon-button color="warn" matTooltip="Remove user from project"
+                        (click)="onRemoveUser(row)">
+                        <mat-icon>remove_circle_outline</mat-icon>
+                    </button>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="userColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: userColumns;"></tr>
+        </table>
+
+        <div class="p-8 text-center text-gray-500" *ngIf="!isLoading && usersDataSource.data.length === 0">
+            No users assigned to this project yet.
+        </div>
+    </div>
+</mat-dialog-content>

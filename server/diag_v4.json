@@ -1,0 +1,417 @@
+{
+  "plans": [
+    {
+      "id": "1a9b95fb-bfd5-4a31-b090-4a2aa9264b24",
+      "name": "Broker_Plus",
+      "maxProjects": 15,
+      "maxTags": 250,
+      "maxDevices": 40,
+      "validityDays": 365,
+      "featuresJson": null
+    },
+    {
+      "id": "73cdcb9e-da6b-4847-98cb-2a7d711eec41",
+      "name": "Client_basic",
+      "maxProjects": 1,
+      "maxTags": 15,
+      "maxDevices": 3,
+      "validityDays": 365,
+      "featuresJson": null
+    },
+    {
+      "id": "8bc42e7d-4444-4f80-97b3-4b82ab160e6e",
+      "name": "Client_Premium",
+      "maxProjects": 7,
+      "maxTags": 120,
+      "maxDevices": 20,
+      "validityDays": 365,
+      "featuresJson": null
+    },
+    {
+      "id": "c4df9bbe-4e8f-4c70-aecc-11aede8fdc80",
+      "name": "Sub-Broker Go",
+      "maxProjects": 5,
+      "maxTags": 80,
+      "maxDevices": 15,
+      "validityDays": 365,
+      "featuresJson": null
+    },
+    {
+      "id": "68ee4771-6d35-4855-a46f-3a9fd55c4e02",
+      "name": "Sub-Broker Plus",
+      "maxProjects": 10,
+      "maxTags": 150,
+      "maxDevices": 30,
+      "validityDays": 365,
+      "featuresJson": null
+    },
+    {
+      "id": "d3a52b24-762c-47cc-9d7c-999170fe1342",
+      "name": "Broker_demo",
+      "maxProjects": 10,
+      "maxTags": 150,
+      "maxDevices": 30,
+      "validityDays": 365,
+      "featuresJson": "{\"durationDays\":30}"
+    }
+  ],
+  "orgs": [
+    {
+      "id": "aa6d6b6a-9f91-425d-9db1-80365079038c",
+      "name": "Provider Org",
+      "type": "provider",
+      "parentOrgId": null,
+      "status": "active",
+      "createdAt": "2026-01-30T06:44:00.587Z",
+      "subscriptions": [],
+      "parentOrg": null
+    },
+    {
+      "id": "d0824b85-1ed5-430c-8194-8297c5730cba",
+      "name": "paramenviro",
+      "type": "broker",
+      "parentOrgId": "aa6d6b6a-9f91-425d-9db1-80365079038c",
+      "status": "suspended",
+      "createdAt": "2026-02-18T07:49:04.515Z",
+      "subscriptions": [
+        {
+          "id": "a88c2b75-ad0a-419f-9dd0-40fb3837ca1c",
+          "orgId": "d0824b85-1ed5-430c-8194-8297c5730cba",
+          "planId": "c4df9bbe-4e8f-4c70-aecc-11aede8fdc80",
+          "startAt": "2026-02-18T07:48:20.665Z",
+          "endAt": "2027-02-18T07:48:20.665Z",
+          "status": "suspended",
+          "usedProjects": 0,
+          "usedTags": 0,
+          "usedDevices": 0,
+          "assignedMaxProjects": null,
+          "assignedMaxTags": null,
+          "assignedMaxDevices": null,
+          "createdAt": "2026-02-18T07:49:04.528Z",
+          "plan": {
+            "id": "c4df9bbe-4e8f-4c70-aecc-11aede8fdc80",
+            "name": "Sub-Broker Go",
+            "maxProjects": 5,
+            "maxTags": 80,
+            "maxDevices": 15,
+            "validityDays": 365,
+            "featuresJson": null
+          }
+        }
+      ],
+      "parentOrg": {
+        "id": "aa6d6b6a-9f91-425d-9db1-80365079038c",
+        "name": "Provider Org",
+        "type": "provider",
+        "parentOrgId": null,
+        "status": "active",
+        "createdAt": "2026-01-30T06:44:00.587Z"
+      }
+    },
+    {
+      "id": "89dbfba1-c3aa-47bf-9fda-d66ea9eedd3d",
+      "name": "rushil enterprises",
+      "type": "broker",
+      "parentOrgId": "aa6d6b6a-9f91-425d-9db1-80365079038c",
+      "status": "suspended",
+      "createdAt": "2026-02-18T08:04:44.509Z",
+      "subscriptions": [
+        {
+          "id": "d876c04c-5520-4fa9-b4bb-05ebc46655f4",
+          "orgId": "89dbfba1-c3aa-47bf-9fda-d66ea9eedd3d",
+          "planId": "1a9b95fb-bfd5-4a31-b090-4a2aa9264b24",
+          "startAt": "2026-02-18T08:04:10.296Z",
+          "endAt": "2027-02-18T08:04:10.296Z",
+          "status": "suspended",
+          "usedProjects": 0,
+          "usedTags": 0,
+          "usedDevices": 0,
+          "assignedMaxProjects": null,
+          "assignedMaxTags": null,
+          "assignedMaxDevices": null,
+          "createdAt": "2026-02-18T08:04:44.533Z",
+          "plan": {
+            "id": "1a9b95fb-bfd5-4a31-b090-4a2aa9264b24",
+            "name": "Broker_Plus",
+            "maxProjects": 15,
+            "maxTags": 250,
+            "maxDevices": 40,
+            "validityDays": 365,
+            "featuresJson": null
+          }
+        }
+      ],
+      "parentOrg": {
+        "id": "aa6d6b6a-9f91-425d-9db1-80365079038c",
+        "name": "Provider Org",
+        "type": "provider",
+        "parentOrgId": null,
+        "status": "active",
+        "createdAt": "2026-01-30T06:44:00.587Z"
+      }
+    },
+    {
+      "id": "8d13ee19-a6e7-4bfc-b539-5b14de62d17e",
+      "name": "Test Broker from Broker",
+      "type": "broker",
+      "parentOrgId": null,
+      "status": "active",
+      "createdAt": "2026-02-18T11:03:24.934Z",
+      "subscriptions": [],
+      "parentOrg": null
+    },
+    {
+      "id": "67a626f1-8e39-4570-85cb-d930ebbff1fa",
+      "name": "Test Client from Broker",
+      "type": "client",
+      "parentOrgId": null,
+      "status": "active",
+      "createdAt": "2026-02-18T11:03:24.973Z",
+      "subscriptions": [],
+      "parentOrg": null
+    },
+    {
+      "id": "c8a3ab65-b319-4215-82d1-1546836bab66",
+      "name": "TestBroker_1771416683811",
+      "type": "broker",
+      "parentOrgId": null,
+      "status": "active",
+      "createdAt": "2026-02-18T12:11:23.817Z",
+      "subscriptions": [],
+      "parentOrg": null
+    },
+    {
+      "id": "6be598cf-b687-4513-9f99-d1380f01ff79",
+      "name": "TestBroker_1771418040775",
+      "type": "broker",
+      "parentOrgId": null,
+      "status": "active",
+      "createdAt": "2026-02-18T12:34:00.781Z",
+      "subscriptions": [],
+      "parentOrg": null
+    },
+    {
+      "id": "0b02ef0f-a98d-4a50-9c9c-cc90a986dada",
+      "name": "TestBroker_1771418085141",
+      "type": "broker",
+      "parentOrgId": null,
+      "status": "active",
+      "createdAt": "2026-02-18T12:34:45.152Z",
+      "subscriptions": [],
+      "parentOrg": null
+    },
+    {
+      "id": "ccb2796a-7b5f-46e0-839e-760b06a43266",
+      "name": "ClientOf_TestBroker_1771418558974",
+      "type": "client",
+      "parentOrgId": null,
+      "status": "active",
+      "createdAt": "2026-02-18T12:42:39.215Z",
+      "subscriptions": [],
+      "parentOrg": null
+    },
+    {
+      "id": "3092b35e-87b1-4ef6-a511-3c0551d6bda4",
+      "name": "TestBroker_1771418636734",
+      "type": "broker",
+      "parentOrgId": null,
+      "status": "active",
+      "createdAt": "2026-02-18T12:43:56.746Z",
+      "subscriptions": [],
+      "parentOrg": null
+    },
+    {
+      "id": "d8c0ee98-18fb-43f5-aa6b-00ce530e5421",
+      "name": "SubBrokerOf_TestBroker_1771418636734",
+      "type": "broker",
+      "parentOrgId": "3092b35e-87b1-4ef6-a511-3c0551d6bda4",
+      "status": "active",
+      "createdAt": "2026-02-18T12:43:57.023Z",
+      "subscriptions": [],
+      "parentOrg": {
+        "id": "3092b35e-87b1-4ef6-a511-3c0551d6bda4",
+        "name": "TestBroker_1771418636734",
+        "type": "broker",
+        "parentOrgId": null,
+        "status": "active",
+        "createdAt": "2026-02-18T12:43:56.746Z"
+      }
+    },
+    {
+      "id": "25ab7412-cb25-46ca-bc71-2bb992cfa27d",
+      "name": "ClientOf_TestBroker_1771418763825",
+      "type": "client",
+      "parentOrgId": null,
+      "status": "active",
+      "createdAt": "2026-02-18T12:46:04.223Z",
+      "subscriptions": [],
+      "parentOrg": null
+    },
+    {
+      "id": "65011453-6525-411b-80be-b8149e6a9e11",
+      "name": "SubBrokerOf_TestBroker_1771418763825",
+      "type": "broker",
+      "parentOrgId": null,
+      "status": "active",
+      "createdAt": "2026-02-18T12:46:04.243Z",
+      "subscriptions": [],
+      "parentOrg": null
+    },
+    {
+      "id": "ef657aef-f8ab-472e-a41c-19a90e593ca8",
+      "name": "ClientOf_TestBroker_1771419411901",
+      "type": "client",
+      "parentOrgId": null,
+      "status": "active",
+      "createdAt": "2026-02-18T12:56:52.138Z",
+      "subscriptions": [],
+      "parentOrg": null
+    },
+    {
+      "id": "102ef760-709c-4604-99b9-ab0d4a07f34f",
+      "name": "dikshith ",
+      "type": "broker",
+      "parentOrgId": "aa6d6b6a-9f91-425d-9db1-80365079038c",
+      "status": "active",
+      "createdAt": "2026-02-18T13:12:13.758Z",
+      "subscriptions": [
+        {
+          "id": "924f6612-d992-4f52-8f0b-f9b2ac7f48db",
+          "orgId": "102ef760-709c-4604-99b9-ab0d4a07f34f",
+          "planId": "d3a52b24-762c-47cc-9d7c-999170fe1342",
+          "startAt": "2026-02-18T13:11:23.279Z",
+          "endAt": "2026-03-20T13:11:23.279Z",
+          "status": "active",
+          "usedProjects": 7,
+          "usedTags": 150,
+          "usedDevices": 30,
+          "assignedMaxProjects": null,
+          "assignedMaxTags": null,
+          "assignedMaxDevices": null,
+          "createdAt": "2026-02-18T13:12:13.777Z",
+          "plan": {
+            "id": "d3a52b24-762c-47cc-9d7c-999170fe1342",
+            "name": "Broker_demo",
+            "maxProjects": 10,
+            "maxTags": 150,
+            "maxDevices": 30,
+            "validityDays": 365,
+            "featuresJson": "{\"durationDays\":30}"
+          }
+        }
+      ],
+      "parentOrg": {
+        "id": "aa6d6b6a-9f91-425d-9db1-80365079038c",
+        "name": "Provider Org",
+        "type": "provider",
+        "parentOrgId": null,
+        "status": "active",
+        "createdAt": "2026-01-30T06:44:00.587Z"
+      }
+    },
+    {
+      "id": "581e7ed3-e372-4ffe-85a4-10daa67ff79d",
+      "name": "TestBroker_1771421132217",
+      "type": "broker",
+      "parentOrgId": null,
+      "status": "active",
+      "createdAt": "2026-02-18T13:25:32.234Z",
+      "subscriptions": [],
+      "parentOrg": null
+    },
+    {
+      "id": "62236ac7-27d6-4ca3-aa89-4050342ae50a",
+      "name": "ClientOf_TestBroker_1771421132217",
+      "type": "client",
+      "parentOrgId": "581e7ed3-e372-4ffe-85a4-10daa67ff79d",
+      "status": "active",
+      "createdAt": "2026-02-18T13:25:32.578Z",
+      "subscriptions": [],
+      "parentOrg": {
+        "id": "581e7ed3-e372-4ffe-85a4-10daa67ff79d",
+        "name": "TestBroker_1771421132217",
+        "type": "broker",
+        "parentOrgId": null,
+        "status": "active",
+        "createdAt": "2026-02-18T13:25:32.234Z"
+      }
+    },
+    {
+      "id": "9f19036d-a698-4f79-be37-97af8c46a49b",
+      "name": "kohli",
+      "type": "client",
+      "parentOrgId": null,
+      "status": "active",
+      "createdAt": "2026-02-19T07:27:42.165Z",
+      "subscriptions": [
+        {
+          "id": "11486a4f-6db0-42dd-ab4b-4086fab23eca",
+          "orgId": "9f19036d-a698-4f79-be37-97af8c46a49b",
+          "planId": "1a9b95fb-bfd5-4a31-b090-4a2aa9264b24",
+          "startAt": "2026-02-19T07:27:02.835Z",
+          "endAt": "2026-03-20T13:09:05.997Z",
+          "status": "active",
+          "usedProjects": 1,
+          "usedTags": 10,
+          "usedDevices": 10,
+          "assignedMaxProjects": 16,
+          "assignedMaxTags": 23,
+          "assignedMaxDevices": 12,
+          "createdAt": "2026-02-19T07:27:42.202Z",
+          "plan": {
+            "id": "1a9b95fb-bfd5-4a31-b090-4a2aa9264b24",
+            "name": "Broker_Plus",
+            "maxProjects": 15,
+            "maxTags": 250,
+            "maxDevices": 40,
+            "validityDays": 365,
+            "featuresJson": null
+          }
+        }
+      ],
+      "parentOrg": null
+    },
+    {
+      "id": "9785507c-0918-44aa-8ea8-8c6717bb97d0",
+      "name": "fgh",
+      "type": "client",
+      "parentOrgId": "102ef760-709c-4604-99b9-ab0d4a07f34f",
+      "status": "active",
+      "createdAt": "2026-02-24T06:59:54.542Z",
+      "subscriptions": [
+        {
+          "id": "67d0941a-a0ed-4f55-9a17-275005a5b79c",
+          "orgId": "9785507c-0918-44aa-8ea8-8c6717bb97d0",
+          "planId": "1a9b95fb-bfd5-4a31-b090-4a2aa9264b24",
+          "startAt": "2026-02-24T06:59:36.782Z",
+          "endAt": "2026-03-20T13:11:23.279Z",
+          "status": "active",
+          "usedProjects": 2,
+          "usedTags": 100,
+          "usedDevices": 10,
+          "assignedMaxProjects": 5,
+          "assignedMaxTags": 130,
+          "assignedMaxDevices": 26,
+          "createdAt": "2026-02-24T06:59:54.570Z",
+          "plan": {
+            "id": "1a9b95fb-bfd5-4a31-b090-4a2aa9264b24",
+            "name": "Broker_Plus",
+            "maxProjects": 15,
+            "maxTags": 250,
+            "maxDevices": 40,
+            "validityDays": 365,
+            "featuresJson": null
+          }
+        }
+      ],
+      "parentOrg": {
+        "id": "102ef760-709c-4604-99b9-ab0d4a07f34f",
+        "name": "dikshith ",
+        "type": "broker",
+        "parentOrgId": "aa6d6b6a-9f91-425d-9db1-80365079038c",
+        "status": "active",
+        "createdAt": "2026-02-18T13:12:13.758Z"
+      }
+    }
+  ]
+}

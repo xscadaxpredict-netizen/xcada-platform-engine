@@ -1,0 +1,68 @@
+<h1 mat-dialog-title>
+    {{ data.org.name }}
+    <span class="type-badge" [ngClass]="data.org.type">{{ data.org.type }}</span>
+    <span class="status-pill" [class.active]="data.org.status === 'active'"
+        [class.suspended]="data.org.status === 'suspended'">
+        {{ data.org.status }}
+    </span>
+</h1>
+<div mat-dialog-content>
+    <div class="org-content">
+        <div class="detail-section">
+            <h4>Organization Details</h4>
+            <div class="detail-row">
+                <span class="label">ID:</span> <span class="value">{{ data.org.id }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Created:</span> <span class="value">{{ data.org.createdAt | date:'medium' }}</span>
+            </div>
+            <div class="detail-row" *ngIf="data.org.parentOrg">
+                <span class="label">Parent:</span> <span class="value">{{ data.org.parentOrg.name }}</span>
+            </div>
+        </div>
+
+        <mat-divider style="margin: 15px 0;"></mat-divider>
+
+        <div class="detail-section">
+            <h4>Subscription</h4>
+            <ng-container *ngIf="getActiveSubscription(data.org) as sub; else noSub">
+                <div class="sub-card" [class.suspended]="sub.status === 'suspended'">
+                    <div class="sub-header">
+                        <span class="plan-name" [class.custom-plan]="isCustomPlan(sub)">{{ getPlanName(sub) }}</span>
+                        <span class="sub-status" [ngClass]="sub.status">{{ sub.status | uppercase }}</span>
+                    </div>
+                    <div class="sub-meta">
+                        <div>Starts: {{ sub.startAt | date }}</div>
+                        <div>Ends: {{ sub.endAt | date }}</div>
+                    </div>
+                    <div class="sub-limits" *ngIf="sub.plan">
+                        <span matTooltip="Projects">Projects: {{ sub.usedProjects }} / {{ sub.assignedMaxProjects ??
+                            sub.plan.maxProjects }}</span>
+                        <span matTooltip="Tags">Tags: {{ sub.usedTags }} / {{ sub.assignedMaxTags ?? sub.plan.maxTags
+                            }}</span>
+                        <span matTooltip="Devices">Devices: {{ sub.usedDevices || 0 }} / {{ sub.assignedMaxDevices ??
+                            sub.plan.maxDevices }}</span>
+                        <span matTooltip="Views">Views: {{ sub.usedViews || 0 }} / {{ sub.assignedMaxViews ??
+                            sub.plan.maxViews }}</span>
+                    </div>
+
+                    <div class="sub-actions" *ngIf="canManageSubscription"
+                        style="margin-top: 10px; border-top: 1px solid #eee; padding-top: 8px;">
+                        <button mat-stroked-button color="warn" *ngIf="sub.status === 'active'"
+                            (click)="onSuspendSubscription(sub)">Suspend</button>
+                        <button mat-stroked-button color="primary" *ngIf="sub.status === 'suspended'"
+                            (click)="onActivateSubscription(sub)">Reactivate</button>
+                    </div>
+                </div>
+            </ng-container>
+            <ng-template #noSub>
+                <div class="no-sub-banner">
+                    <p>No active subscription found.</p>
+                </div>
+            </ng-template>
+        </div>
+    </div>
+</div>
+<div mat-dialog-actions align="end">
+    <button mat-button (click)="onClose()">Close</button>
+</div>

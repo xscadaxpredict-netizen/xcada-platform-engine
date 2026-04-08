@@ -1,0 +1,51 @@
+<div class="usage-container" *ngIf="subscription">
+    <div class="usage-item">
+        <div class="usage-label">
+            <span>{{ 'platform.usage.projects' | translate }}</span>
+            <span class="usage-values">{{ subscription.usedProjects }} / {{ subscription.plan?.maxProjects }}</span>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar"
+                [style.width.%]="getPercentage(subscription.usedProjects, subscription.plan?.maxProjects)"
+                [style.background-color]="getColor(subscription.usedProjects, subscription.plan?.maxProjects)">
+            </div>
+        </div>
+    </div>
+
+    <div class="usage-item">
+        <div class="usage-label">
+            <span>{{ 'platform.usage.tags' | translate }}</span>
+            <span class="usage-values">{{ subscription.usedTags }} / {{ subscription.plan?.maxTags }}</span>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar" [style.width.%]="getPercentage(subscription.usedTags, subscription.plan?.maxTags)"
+                [style.background-color]="getColor(subscription.usedTags, subscription.plan?.maxTags)">
+            </div>
+        </div>
+    </div>
+
+    <div class="usage-item">
+        <div class="usage-label">
+            <span>{{ 'platform.usage.devices' | translate }}</span>
+            <span class="usage-values">{{ subscription.usedDevices }} / {{ subscription.plan?.maxDevices }}</span>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar"
+                [style.width.%]="getPercentage(subscription.usedDevices, subscription.plan?.maxDevices)"
+                [style.background-color]="getColor(subscription.usedDevices, subscription.plan?.maxDevices)">
+            </div>
+        </div>
+    </div>
+
+    <div class="usage-item">
+        <div class="usage-label">
+            <span>Views</span>
+            <span class="usage-values">{{ subscription.usedViews }} / {{ subscription.plan?.maxViews }}</span>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar" [style.width.%]="getPercentage(subscription.usedViews, subscription.plan?.maxViews)"
+                [style.background-color]="getColor(subscription.usedViews, subscription.plan?.maxViews)">
+            </div>
+        </div>
+    </div>
+</div>

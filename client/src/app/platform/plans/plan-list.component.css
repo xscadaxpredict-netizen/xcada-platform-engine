@@ -1,0 +1,164 @@
+/* Pricing Table Styles */
+.list-container {
+    padding: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+    font-family: 'Roboto', sans-serif;
+}
+
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 48px;
+}
+
+.header-section h2 {
+    font-size: 2rem;
+    margin: 0;
+    background: linear-gradient(to right, #234063, #234063);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+/* Pricing Grid */
+.pricing-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.pricing-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    border: 1px solid #eaeded;
+    /* Light AWS-like border */
+    position: relative;
+}
+
+.pricing-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    border-color: #0073bb;
+    /* AWS Blue highlight */
+}
+
+/* Header */
+.card-header {
+    background: #f8f9fa;
+    /* Very light gray */
+    padding: 30px 20px;
+    text-align: center;
+    border-bottom: 1px solid #eaeded;
+}
+
+.plan-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #232f3e;
+    margin: 0 0 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.plan-price {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    color: #ec7211;
+    /* AWS Orange */
+}
+
+.currency {
+    font-size: 1rem;
+    margin-right: 4px;
+    color: #545b64;
+    font-weight: 500;
+}
+
+.amount {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.plan-period {
+    color: #545b64;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+/* Body */
+.card-body {
+    padding: 30px 24px;
+    flex-grow: 1;
+}
+
+.features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.features-list li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    color: #16191f;
+    font-size: 0.95rem;
+}
+
+.features-list li:last-child {
+    margin-bottom: 0;
+}
+
+.features-list mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    color: #1d8102;
+    /* Success Green */
+    margin-right: 12px;
+}
+
+.features-list strong {
+    font-weight: 600;
+    color: #232f3e;
+}
+
+/* Footer & Actions */
+.card-footer {
+    padding: 20px;
+    background: #fff;
+    border-top: 1px solid #eaeded;
+    text-align: center;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.subscribe-btn {
+    width: 100%;
+    padding: 8px 0;
+    font-weight: 600;
+}
+
+/* Loading */
+.loading-shade {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}

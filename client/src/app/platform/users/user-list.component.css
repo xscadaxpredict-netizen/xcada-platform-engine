@@ -1,0 +1,90 @@
+/* User List - Premium Dark Theme */
+.list-container {
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.header-section h2 {
+    font-size: 2rem;
+    margin: 0;
+    background: linear-gradient(to right, #234063, #234063);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.table-container {
+    background-color: var(--fuxa-panel);
+    border-radius: 12px;
+    border: 1px solid var(--fuxa-border);
+    overflow: hidden;
+    box-shadow: var(--fuxa-shadow);
+}
+
+/* Table */
+table {
+    width: 100%;
+}
+
+.mat-header-cell {
+    background-color: #2c3a53;
+    color: var(--fuxa-text);
+    /* Ensure bright text */
+    font-weight: 600;
+}
+
+.username-text {
+    font-weight: 600;
+    color: var(--fuxa-text);
+}
+
+.group-badge {
+    background-color: rgba(99, 102, 241, 0.15);
+    /* Indigo tint */
+    color: #818cf8;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-family: monospace;
+}
+
+.role-badge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.role-provider {
+    background-color: #e3f2fd;
+    color: #1976d2;
+    border: 1px solid #1976d2;
+}
+
+.role-broker {
+    background-color: #fff3e0;
+    color: #f57c00;
+    border: 1px solid #f57c00;
+}
+
+.role-client {
+    background-color: #e8f5e9;
+    color: #388e3c;
+    border: 1px solid #388e3c;
+}
+
+.role-project {
+    background-color: #f3e5f5;
+    color: #8e24aa;
+    border: 1px solid #8e24aa;
+}

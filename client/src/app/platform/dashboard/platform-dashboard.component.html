@@ -1,0 +1,160 @@
+<div class="dashboard-container">
+    <div class="header-section">
+        <div class="header-content">
+            <h2>Dashboard Overview</h2>
+            <p class="subtitle">Welcome back, here's what's happening today.</p>
+        </div>
+        <div class="header-actions">
+            <!-- Placeholder for future actions -->
+        </div>
+    </div>
+
+    <div *ngIf="isLoading" class="loading-shade">
+        <mat-spinner diameter="50"></mat-spinner>
+    </div>
+
+    <div class="dashboard-content fade-in" *ngIf="!isLoading">
+        <!-- Stats Cards Grid -->
+        <div class="stats-grid">
+            <mat-card class="stat-card">
+                <mat-card-header>
+                    <mat-card-title>Organizations</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="stat-value">{{ orgsCount }}</div>
+                    <div class="stat-label">Total Registered</div>
+                </mat-card-content>
+            </mat-card>
+
+            <mat-card class="stat-card" *ngIf="isAdmin">
+                <mat-card-header>
+                    <mat-card-title>Plans</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="stat-value">{{ plansCount }}</div>
+                    <div class="stat-label">Available Templates</div>
+                </mat-card-content>
+            </mat-card>
+
+            <mat-card class="stat-card">
+                <mat-card-header>
+                    <mat-card-title>Active Subscriptions</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <div class="stat-value highlight">{{ activeSubsCount }}</div>
+                    <div class="stat-label">Currently Active</div>
+                </mat-card-content>
+            </mat-card>
+        </div>
+
+        <!-- User Subscription Info -->
+        <div class="section-container" *ngIf="subscription || isClient">
+            <h3 class="section-date">{{ currentOrgName }} <span *ngIf="parentOrgName" class="parent-org">(Parent: {{
+                    parentOrgName }})</span></h3>
+            <h3 class="section-title">Your Plan</h3>
+            <mat-card class="subscription-card" *ngIf="subscription; else noSub">
+                <mat-card-content class="sub-content-flex">
+                    <div class="sub-info">
+                        <span class="sub-plan-name">{{ subscription.plan?.name || subscription.planId }}</span>
+                        <span class="sub-status" [class.active]="subscription.status === 'active'">
+                            {{ subscription.status | titlecase }}
+                        </span>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+            <ng-template #noSub>
+                <div class="no-sub-banner">
+                    No active subscription found. Please contact your provider.
+                </div>
+            </ng-template>
+
+            <!-- Client Usage Stats -->
+            <div class="usage-stats-grid" *ngIf="isClient && subscription">
+                <mat-card class="stat-card">
+                    <mat-card-header>
+                        <mat-card-title>Projects</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <div class="stat-value">{{ subscription.usedProjects }} / {{ subscription.plan?.maxProjects }}
+                        </div>
+                        <mat-progress-bar mode="determinate"
+                            [value]="(subscription.usedProjects / subscription.plan?.maxProjects) * 100"></mat-progress-bar>
+                        <div class="stat-label">Projects Used</div>
+                    </mat-card-content>
+                </mat-card>
+
+                <mat-card class="stat-card">
+                    <mat-card-header>
+                        <mat-card-title>Devices</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <div class="stat-value">{{ subscription.usedDevices }} / {{ subscription.plan?.maxDevices }}
+                        </div>
+                        <mat-progress-bar mode="determinate"
+                            [value]="(subscription.usedDevices / subscription.plan?.maxDevices) * 100"></mat-progress-bar>
+                        <div class="stat-label">Devices Used</div>
+                    </mat-card-content>
+                </mat-card>
+
+                <mat-card class="stat-card">
+                    <mat-card-header>
+                        <mat-card-title>Tags</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <div class="stat-value">{{ subscription.usedTags }} / {{ subscription.plan?.maxTags }}</div>
+                        <mat-progress-bar mode="determinate"
+                            [value]="(subscription.usedTags / subscription.plan?.maxTags) * 100"></mat-progress-bar>
+                        <div class="stat-label">Tags Used</div>
+                    </mat-card-content>
+                </mat-card>
+
+                <mat-card class="stat-card">
+                    <mat-card-header>
+                        <mat-card-title>Views</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content>
+                        <div class="stat-value">{{ subscription.usedViews || 0 }} / {{ subscription.plan?.maxViews }}</div>
+                        <mat-progress-bar mode="determinate"
+                            [value]="((subscription.usedViews || 0) / subscription.plan?.maxViews) * 100"></mat-progress-bar>
+                        <div class="stat-label">Views Used</div>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+        </div>
+
+        <!-- Organizations Table (Admin/Broker only) -->
+        <div class="section-container table-section" *ngIf="isAdmin || isBroker">
+            <h3 class="section-title">Recent Organizations</h3>
+            <div class="table-responsive">
+                <table mat-table [dataSource]="orgsDataSource" class="mat-elevation-z8 modern-table">
+                    <!-- Name Column -->
+                    <ng-container matColumnDef="name">
+                        <th mat-header-cell *matHeaderCellDef> Organization Name </th>
+                        <td mat-cell *matCellDef="let element">
+                            <span class="org-name">{{element.name}}</span>
+                        </td>
+                    </ng-container>
+
+                    <!-- Type Column -->
+                    <ng-container matColumnDef="type">
+                        <th mat-header-cell *matHeaderCellDef> Type </th>
+                        <td mat-cell *matCellDef="let element">
+                            <span class="type-badge">{{element.type}}</span>
+                        </td>
+                    </ng-container>
+
+                    <!-- Status Column -->
+                    <ng-container matColumnDef="status">
+                        <th mat-header-cell *matHeaderCellDef> Status </th>
+                        <td mat-cell *matCellDef="let element">
+                            <span [class]="'status-badge ' + element.status">{{element.status}}</span>
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedOrgColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedOrgColumns;"></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

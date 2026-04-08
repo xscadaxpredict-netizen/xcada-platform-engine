@@ -1,0 +1,224 @@
+.platform-toolbar {
+    background-color: var(--fuxa-header-bg) !important;
+    color: var(--fuxa-header-color) !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.platform-container {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+.platform-sidenav-container {
+    flex: 1;
+    background-color: var(--fuxa-bg);
+    /* Ensure container is dark */
+}
+
+.platform-sidenav {
+    width: 250px;
+    background-color: var(--fuxa-panel);
+    /* Dark Sidebar */
+    border-right: 1px solid var(--fuxa-border);
+}
+
+.platform-content {
+    background-color: var(--fuxa-bg);
+    /* Dark Content Area */
+}
+
+.content-wrapper {
+    padding: 24px;
+    /* Increased padding for better spacing */
+}
+
+.spacer {
+    flex: 1 1 auto;
+}
+
+/* Nav List Styles */
+mat-nav-list a {
+    color: var(--fuxa-text-secondary) !important;
+}
+
+mat-nav-list a:hover {
+    background-color: var(--fuxa-panel-hover) !important;
+    color: var(--fuxa-text) !important;
+}
+
+mat-nav-list mat-icon {
+    color: var(--fuxa-text-secondary);
+    margin-right: 12px;
+}
+
+.active-link {
+    background-color: rgba(59, 130, 246, 0.15) !important;
+    /* Blue tint */
+    border-left: 4px solid var(--fuxa-primary);
+    color: var(--fuxa-primary) !important;
+}
+
+.active-link mat-icon {
+    color: var(--fuxa-primary) !important;
+}
+
+mat-sidenav {
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+    border-right: none !important;
+    /* Managed by .platform-sidenav border */
+}
+
+/* Header Elements */
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.logo-text {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+}
+
+.user-menu-btn {
+    text-transform: none;
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: var(--fuxa-header-color) !important;
+    padding: 0 8px !important;
+    min-width: unset !important;
+    line-height: 36px;
+    border-radius: 4px;
+}
+
+.user-menu-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.user-icon {
+    margin-right: 8px;
+    font-size: 24px;
+}
+
+.user-name {
+    margin-right: 4px;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.user-role-badge {
+    background-color: var(--fuxa-primary);
+    color: white;
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+    text-transform: uppercase;
+    font-weight: 600;
+    vertical-align: middle;
+    opacity: 0.9;
+}
+
+.arrow-icon {
+    font-size: 20px;
+    height: 20px;
+    width: 20px;
+    vertical-align: middle;
+    opacity: 0.7;
+}
+
+/* Mat Menu Customization */
+::ng-deep .user-menu-panel {
+    min-width: 200px !important;
+    margin-top: 8px;
+    border-radius: 4px !important;
+    border: 1px solid var(--fuxa-border);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+}
+
+::ng-deep .user-menu-panel .mat-menu-content {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+::ng-deep .user-menu-panel .mat-menu-item {
+    height: 40px;
+    line-height: 40px;
+    font-size: 0.9rem;
+}
+
+::ng-deep .user-menu-panel .mat-menu-item .mat-icon {
+    margin-right: 12px;
+    color: var(--fuxa-text-secondary);
+}
+
+/* Capacity Sidebar */
+.capacity-sidenav {
+    width: 300px;
+    background-color: var(--fuxa-bg);
+    border-left: 1px solid var(--fuxa-border) !important;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.capacity-widget {
+    flex: 1;
+}
+
+.capacity-widget h3 {
+    margin: 0 0 20px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--fuxa-text);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--fuxa-border);
+}
+
+.capacity-item {
+    margin-bottom: 25px;
+}
+
+.cap-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--fuxa-text-secondary);
+}
+
+.cap-val {
+    color: var(--fuxa-text);
+    font-weight: 500;
+}
+
+.cap-rem {
+    margin-top: 5px;
+    font-size: 12px;
+    text-align: right;
+    color: var(--fuxa-primary);
+}
+
+.refresh-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+.loading-cap {
+    text-align: center;
+    color: var(--fuxa-text-secondary);
+    padding: 20px;
+    font-style: italic;
+}

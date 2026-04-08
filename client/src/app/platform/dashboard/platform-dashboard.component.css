@@ -1,0 +1,152 @@
+/* Dashboard Layout */
+.dashboard-container {
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header-section {
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--fuxa-border);
+    padding-bottom: 16px;
+}
+
+.header-section h2 {
+    font-size: 1.75rem;
+    margin-bottom: 4px;
+    color: var(--fuxa-text);
+    background: none;
+    -webkit-text-fill-color: initial;
+}
+
+.subtitle {
+    color: var(--fuxa-text-secondary);
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    /* Inherits white background from global .mat-card */
+}
+
+.stat-card::after {
+    content: none;
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--fuxa-text);
+    line-height: 1.2;
+    margin-bottom: 4px;
+}
+
+.stat-value.highlight {
+    color: var(--fuxa-primary);
+}
+
+.stat-label {
+    color: var(--fuxa-text-secondary);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+/* Sections */
+.section-container {
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: 1.25rem;
+    color: var(--fuxa-text);
+    margin-bottom: 16px;
+    padding-left: 12px;
+    border-left: 4px solid var(--fuxa-primary);
+}
+
+/* Subscription Card */
+.subscription-card {
+    background: linear-gradient(135deg, #232f3e 0%, #16191f 100%) !important;
+    color: white !important;
+}
+
+.sub-content-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sub-plan-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ec7211;
+    margin-right: 16px;
+}
+
+.sub-status {
+    padding: 6px 12px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.1);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: white;
+}
+
+.sub-status.active {
+    background-color: #1d8102;
+    color: white;
+}
+
+/* Table */
+.modern-table {
+    width: 100%;
+}
+
+.org-name {
+    font-weight: 600;
+    color: var(--fuxa-text-accent);
+}
+
+/* ... */
+
+.type-badge {
+    background-color: rgba(59, 130, 246, 0.15);
+    /* Blue tint */
+    color: var(--fuxa-text-accent);
+    /* Blue text */
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+/* Animation */
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

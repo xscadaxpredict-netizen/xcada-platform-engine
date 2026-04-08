@@ -1,0 +1,110 @@
+﻿[dotenv@17.2.3] injecting env (4) from .env -- tip: Γ£à audit secrets and track compliance: https://dotenvx.com/ops
+[dotenv@17.2.3] injecting env (0) from .env -- tip: ≡ƒæÑ sync secrets across teammates & machines: https://dotenvx.com/ops
+[Auth] Init args: {
+  _secretCode: 'PLATFORM_ENGINE_SECRET_KEY_2026',
+  _tokenExpires: 86400,
+  type1: 'string',
+  type2: 'number'
+}
+Platform Engine Server running on port 5000
+usrstorage.connected C:\Users\user\Desktop\new platformbuild\platform-engine\platform-engine\server\users.fuxap.db database true
+users.usrstorage-init successful! true
+[Auth] POST /api/signin request for: admin
+[Auth] Password matched. Loading full user details...
+[Auth] Full user loaded. Groups count: 4
+[Auth] Permissions extracted: 24
+[Auth] Legacy bitmask calculated: 255
+[Auth API] Signin Success. User: admin OrgType: provider
+JWT verified successfully
+[DEBUG] POST /api/platform/orgs
+[DEBUG] User: {"id":"admin","groups":255,"permissions":["Projects.Create","Projects.Read","Projects.Update","Projects.Delete","Views.Create","Views.Read","Views.Update","Views.Delete","Design.Create","Design.Read","Design.Update","Design.Delete","Controls.Create","Controls.Read","Controls.Update","Controls.Delete","Lifing.Create","Lifing.Read","Lifing.Update","Lifing.Delete","Prognostics.Create","Prognostics.Read","Prognostics.Update","Prognostics.Delete"],"orgId":"aa6d6b6a-9f91-425d-9db1-80365079038c","orgType":"provider","hasActiveSubscription":false}
+[DEBUG] Actor: {"id":"admin","groups":255,"permissions":["Projects.Create","Projects.Read","Projects.Update","Projects.Delete","Views.Create","Views.Read","Views.Update","Views.Delete","Design.Create","Design.Read","Design.Update","Design.Delete","Controls.Create","Controls.Read","Controls.Update","Controls.Delete","Lifing.Create","Lifing.Read","Lifing.Update","Lifing.Delete","Prognostics.Create","Prognostics.Read","Prognostics.Update","Prognostics.Delete"],"orgId":"aa6d6b6a-9f91-425d-9db1-80365079038c","orgType":"provider","hasActiveSubscription":false}
+[DEBUG] Body: {"name":"TestBroker_1771416923463","type":"broker"}
+JWT verified successfully
+node : 
+C:\Users\user\Desktop\new 
+platformbuild\platform-eng
+ine\platform-engine\server
+\src\core\users\users.serv
+ice.js:138
+At line:1 char:1
++ node index.js > 
+server.log 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (C  
+  :\Users\user\D....ser   
+ vice.js:138:String) [    
+], RemoteException
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+        if 
+(!query.username) {
+                   ^
+
+TypeError: Cannot read 
+properties of undefined 
+(reading 'username')
+    at 
+C:\Users\user\Desktop\new 
+platformbuild\platform-eng
+ine\platform-engine\server
+\src\core\users\users.serv
+ice.js:138:20
+    at new Promise 
+(<anonymous>)
+    at Object.setUsers (C:
+\Users\user\Desktop\new pl
+atformbuild\platform-engin
+e\platform-engine\server\s
+rc\core\users\users.servic
+e.js:137:12)
+    at 
+C:\Users\user\Desktop\new 
+platformbuild\platform-eng
+ine\platform-engine\server
+\src\core\users\users.cont
+roller.js:79:30
+    at Layer.handle [as 
+handle_request] (C:\Users\
+user\Desktop\new platformb
+uild\platform-engine\platf
+orm-engine\server\node_mod
+ules\express\lib\router\la
+yer.js:95:5)
+    at next (C:\Users\user
+\Desktop\new platformbuild
+\platform-engine\platform-
+engine\server\node_modules
+\express\lib\router\route.
+js:149:13)
+    at 
+C:\Users\user\Desktop\new 
+platformbuild\platform-eng
+ine\platform-engine\server
+\src\core\auth\jwt.middlew
+are.js:77:13
+    at 
+C:\Users\user\Desktop\new 
+platformbuild\platform-eng
+ine\platform-engine\server
+\node_modules\jsonwebtoken
+\verify.js:261:12
+    at getSecret (C:\Users
+\user\Desktop\new platform
+build\platform-engine\plat
+form-engine\server\node_mo
+dules\jsonwebtoken\verify.
+js:97:14)
+    at module.exports [as 
+verify] (C:\Users\user\Des
+ktop\new platformbuild\pla
+tform-engine\platform-engi
+ne\server\node_modules\jso
+nwebtoken\verify.js:101:10
+)
+
+Node.js v18.20.8

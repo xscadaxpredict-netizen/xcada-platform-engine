@@ -1,0 +1,109 @@
+{
+    "platform": {
+        "dashboard": {
+            "brokerTitle": "Broker Dashboard",
+            "providerTitle": "Provider Dashboard",
+            "totalOrgs": "Total Organizations",
+            "totalPlans": "Subscription Plans",
+            "activeSubs": "Active Subscriptions",
+            "manageOrgs": "Manage Organizations",
+            "managePlans": "Manage Plans",
+            "viewProjects": "View Projects",
+            "manageUsers": "Manage Users"
+        },
+        "orgs": {
+            "title": "Organization List",
+            "add": "Add Organization",
+            "edit_title": "Edit Organization",
+            "add_title": "Add Organization",
+            "name": "Name",
+            "name_required": "Name is required",
+            "type": "Type",
+            "status": "Status",
+            "you": "(You)",
+            "parent": "Parent Organization",
+            "parent_self": "Self (Provider)",
+            "subscription": "Current Subscription",
+            "actions": "Actions"
+        },
+        "usage": {
+            "title": "Platform Usage Summary",
+            "projects": "Projects",
+            "tags": "Tags",
+            "devices": "Devices"
+        },
+        "subscriptions": {
+            "title": "Subscriptions",
+            "org": "Organization",
+            "plan": "Plan",
+            "status": "Status",
+            "period": "Period",
+            "usage": "Usage"
+        },
+        "plans": {
+            "title": "Subscription Plans",
+            "create": "Create Plan",
+            "name": "Plan Name",
+            "maxProjects": "Max Projects",
+            "maxTags": "Max Tags",
+            "maxDevices": "Max Devices",
+            "edit": "Edit Plan",
+            "subscription_title": "Subscription",
+            "select_plan": "Select Plan",
+            "none": "None",
+            "assign_hint": "Assign a subscription plan to this organization."
+        },
+        "common": {
+            "save": "Save",
+            "cancel": "Cancel",
+            "required": "Required field"
+        },
+        "users": {
+            "title": "User Management",
+            "addUser": "Add User",
+            "editUser": "Edit User",
+            "basicInfo": "Basic Information",
+            "username": "Username",
+            "fullname": "Full Name",
+            "password": "Password",
+            "confirmPassword": "Confirm Password",
+            "organization": "Organization",
+            "selectOrg": "Select Organization",
+            "groups": "Groups",
+            "permissionPreview": "Permission Preview",
+            "noPermissions": "No permissions assigned",
+            "edit": "Edit User",
+            "remove": "Remove User"
+        }
+    },
+    "Projects": {
+        "Title": "Projects",
+        "Create": "Create Project",
+        "Edit": "Edit Project",
+        "Name": "Project Name",
+        "Status": "Status",
+        "Tags": "Max Tags",
+        "Devices": "Max Devices",
+        "CapacityRemaining": "Organization Capacity Remaining",
+        "CapacityProjects": "Available Projects",
+        "CapacityTags": "Available Tags",
+        "CapacityDevices": "Available Devices",
+        "LimitReached": "Project limit reached. Cannot create more projects.",
+        "NoProjects": "No projects found",
+        "CreateFirst": "Create your first project",
+        "NameRequired": "Project name is required",
+        "ExceedsCapacity": "Exceeds organization capacity ({{value}} remaining)",
+        "Delete": "Delete Project",
+        "Actions": "Actions",
+        "Details": "Details & Users",
+        "OrgLimits": "Organization Limits & Allocation"
+    },
+    "msg": {
+        "user-remove": "Are you sure you want to remove user '{{value}}'?"
+    },
+    "dlg": {
+        "cancel": "Cancel",
+        "create": "Create",
+        "save": "Save"
+    }
+}

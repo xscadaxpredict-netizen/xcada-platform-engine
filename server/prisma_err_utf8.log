@@ -1,0 +1,28 @@
+STDOUT:
+Prisma schema loaded from prisma\schema.prisma
+
+
+STDERR:
+npm warn cli npm v11.4.2 does not support Node.js v18.20.8. This version of npm supports the following node versions: `^20.17.0 || >=22.9.0`. You can find the latest version at https://nodejs.org/.
+Environment variables loaded from .env
+Error: Prisma schema validation - (get-dmmf wasm)
+Error code: P1012
+[1;91merror[0m: [1mError validating field `user` in model `ProjectUser`: The relation field `user` on model `ProjectUser` is missing an opposite relation field on the model `User`. Either run `prisma format` or add it manually.[0m
+  [1;94m-->[0m  [4mprisma\schema.prisma:206[0m
+[1;94m   | [0m
+[1;94m205 | [0m  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+[1;94m206 | [0m  [1;91muser      User    @relation(fields: [userId], references: [id], onDelete: Cascade)[0m
+[1;94m207 | [0m  group     Group   @relation(fields: [groupId], references: [id])
+[1;94m   | [0m
+[1;91merror[0m: [1mError validating field `group` in model `ProjectUser`: The relation field `group` on model `ProjectUser` is missing an opposite relation field on the model `Group`. Either run `prisma format` or add it manually.[0m
+  [1;94m-->[0m  [4mprisma\schema.prisma:207[0m
+[1;94m   | [0m
+[1;94m206 | [0m  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+[1;94m207 | [0m  [1;91mgroup     Group   @relation(fields: [groupId], references: [id])[0m
+[1;94m208 | [0m  
+[1;94m   | [0m
+
+Validation Error Count: 2
+[Context: getDmmf]
+
+Prisma CLI Version : 6.19.2

@@ -1,0 +1,88 @@
+<div class="list-container">
+    <div class="header-section">
+        <div style="display: flex; align-items: center; gap: 16px;">
+            <button mat-icon-button routerLink="/platform/dashboard" matTooltip="Back to Dashboard">
+                <mat-icon>arrow_back</mat-icon>
+            </button>
+            <h2>{{'platform.users.title' | translate}}</h2>
+        </div>
+        <button mat-raised-button color="primary" (click)="onAddUser()">
+            <mat-icon>add</mat-icon> {{'platform.users.addUser' | translate}}
+        </button>
+    </div>
+
+    <div class="table-container">
+        <mat-table #table [dataSource]="dataSource" matSort>
+
+            <!-- Username Column -->
+            <ng-container matColumnDef="username">
+                <mat-header-cell *matHeaderCellDef mat-sort-header> {{'platform.users.username' | translate}}
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                    <span class="username-text">{{element.username}}</span>
+                </mat-cell>
+            </ng-container>
+
+            <!-- Fullname Column -->
+            <ng-container matColumnDef="fullname">
+                <mat-header-cell *matHeaderCellDef mat-sort-header> {{'platform.users.fullname' | translate}}
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element"> {{element.fullname}} </mat-cell>
+            </ng-container>
+
+            <!-- Groups Column -->
+            <ng-container matColumnDef="groups">
+                <mat-header-cell *matHeaderCellDef> {{'platform.users.groups' | translate}} </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                    <span class="group-badge">{{ getGroupNames(element.groupIds) }}</span>
+                </mat-cell>
+            </ng-container>
+
+            <!-- Organization Column -->
+            <ng-container matColumnDef="organization">
+                <mat-header-cell *matHeaderCellDef mat-sort-header> {{'platform.orgs.title' | translate}}
+                </mat-header-cell>
+                <mat-cell *matCellDef="let element"> {{ getOrgName(element.orgId) }} </mat-cell>
+            </ng-container>
+
+            <!-- Type Column -->
+            <ng-container matColumnDef="type">
+                <mat-header-cell *matHeaderCellDef mat-sort-header> Role </mat-header-cell>
+                <mat-cell *matCellDef="let element">
+                    <ng-container *ngIf="element.userType === 'project'; else orgTypeTpl">
+                        <span class="role-badge role-project">Project User</span>
+                    </ng-container>
+                    <ng-template #orgTypeTpl>
+                        <span class="role-badge" [class.role-provider]="getOrgType(element.orgId) === 'provider'"
+                            [class.role-broker]="getOrgType(element.orgId) === 'broker'"
+                            [class.role-client]="getOrgType(element.orgId) === 'client'">
+                            {{ getOrgType(element.orgId) | titlecase }}
+                        </span>
+                    </ng-template>
+                </mat-cell>
+            </ng-container>
+
+            <!-- Actions Column -->
+            <ng-container matColumnDef="actions">
+                <mat-header-cell *matHeaderCellDef> </mat-header-cell>
+                <mat-cell *matCellDef="let element" class="actions-cell">
+                    <button mat-icon-button (click)="onEditUser(element)"
+                        matTooltip="{{'platform.users.edit' | translate}}">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-icon-button (click)="onDeleteUser(element)" color="warn"
+                        matTooltip="{{'platform.users.remove' | translate}}">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </mat-cell>
+            </ng-container>
+
+            <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+            <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+        </mat-table>
+
+        <div *ngIf="isLoading" class="loading-shade">
+            <mat-spinner diameter="40"></mat-spinner>
+        </div>
+    </div>
+</div>

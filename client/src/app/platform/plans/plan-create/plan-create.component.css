@@ -1,0 +1,54 @@
+.plan-create-container {
+    background-color: white;
+    color: var(--fuxa-text);
+    padding: 0;
+}
+
+h1[mat-dialog-title] {
+    margin: 0 0 20px 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--fuxa-text);
+    border-bottom: 1px solid var(--fuxa-border);
+    padding-bottom: 15px;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.form-row {
+    margin-bottom: 15px;
+}
+
+.three-col {
+    display: flex;
+    gap: 15px;
+}
+
+.three-col mat-form-field {
+    flex: 1;
+}
+
+/* Spinner adjustment */
+:host ::ng-deep .mat-progress-spinner circle,
+.mat-spinner circle {
+    stroke: white;
+}
+
+/* Ensure inputs are visible */
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline {
+    color: var(--fuxa-border);
+}
+
+::ng-deep .mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick {
+    color: var(--fuxa-text-accent);
+}
+
+::ng-deep .mat-input-element {
+    color: var(--fuxa-text) !important;
+}
+
+::ng-deep .mat-form-field-label {
+    color: var(--fuxa-text-secondary) !important;
+}

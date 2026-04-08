@@ -1,0 +1,353 @@
+.dashboard-container {
+    padding: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.page-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.table-container {
+    position: relative;
+    background: var(--surface-card, #ffffff);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+}
+
+.loading-shade {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.15);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-badge.active {
+    background-color: #e6f4ea;
+    color: #1e8e3e;
+}
+
+.status-badge.suspended {
+    background-color: #fce8e6;
+    color: #d93025;
+}
+
+.empty-state {
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #5f6368;
+}
+
+.empty-state mat-icon {
+    font-size: 48px;
+    height: 48px;
+    width: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.mb-4 {
+    margin-bottom: 16px;
+}
+
+.limits-card {
+    background-color: var(--surface-card, #ffffff);
+}
+
+.limits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.limit-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.border-x-grid {
+    border-left: 1px solid var(--fuxa-border);
+    border-right: 1px solid var(--fuxa-border);
+    padding: 0 24px;
+}
+
+.limit-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--fuxa-text-secondary);
+}
+
+.limit-header span:last-child {
+    color: var(--fuxa-text);
+}
+
+.progress-container {
+    width: 100%;
+    min-width: 150px;
+}
+
+.progress-labels {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-bottom: 4px;
+}
+
+.text-secondary-fuxa {
+    color: var(--fuxa-text-secondary) !important;
+}
+
+.text-red-500 {
+    color: var(--fuxa-accent) !important;
+}
+
+.uppercase {
+    text-transform: uppercase;
+}
+
+.text-xs {
+    font-size: 12px;
+}
+
+/* Premium Project Cards Style */
+.project-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+    margin-top: 16px;
+    position: relative;
+    width: 100%;
+}
+
+.premium-project-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 8px;
+    background-color: var(--fuxa-panel, #ffffff);
+    border: 1px solid var(--fuxa-border, #eaeded);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+    padding: 0 !important;
+}
+
+.premium-project-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    background-color: rgba(0, 0, 0, 0.02);
+    padding: 16px 20px !important;
+    border-bottom: 1px solid var(--fuxa-border, #eaeded);
+    display: block !important;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.project-title {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: var(--fuxa-text, #16191f);
+    margin: 0 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 65%;
+}
+
+/* Status Indicator */
+.status-container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.04);
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.pulse-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.pulse-indicator.running {
+    background-color: #1e8e3e;
+    box-shadow: 0 0 0 0 rgba(30, 142, 62, 0.7);
+    animation: pulse-green 2s infinite;
+}
+
+.pulse-indicator.stopped {
+    background-color: #d93025;
+}
+
+.status-text {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.status-text.running {
+    color: #1e8e3e;
+}
+
+.status-text.stopped {
+    color: #d93025;
+}
+
+@keyframes pulse-green {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(30, 142, 62, 0.7);
+    }
+
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 6px rgba(30, 142, 62, 0);
+    }
+
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(30, 142, 62, 0);
+    }
+}
+
+/* Body and Metrics */
+.card-body {
+    padding: 24px 20px !important;
+    flex-grow: 1;
+}
+
+.usage-metric {
+    width: 100%;
+}
+
+.mt-16 {
+    margin-top: 20px;
+}
+
+.metric-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 8px;
+}
+
+.metric-label {
+    font-size: 13px;
+    color: var(--fuxa-text-secondary, #545b64);
+    font-weight: 500;
+}
+
+.metric-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--fuxa-text, #16191f);
+}
+
+::ng-deep .custom-progress .mat-progress-bar-buffer {
+    background-color: #eaeded;
+}
+
+::ng-deep .custom-progress .mat-progress-bar-fill::after {
+    background-color: #0073bb;
+}
+
+::ng-deep .devices-progress .mat-progress-bar-fill::after {
+    background-color: #d13212;
+}
+
+/* Actions */
+.card-divider {
+    height: 1px;
+    background-color: var(--fuxa-border, #eaeded);
+    width: 100%;
+}
+
+.premium-actions {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px !important;
+    background-color: rgba(0, 0, 0, 0.01);
+    margin: 0 !important;
+}
+
+.action-btn {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    padding: 0 12px !important;
+    min-width: auto !important;
+}
+
+.action-btn mat-icon {
+    margin-right: 4px;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.start-btn {
+    color: #1e8e3e !important;
+}
+
+.stop-btn {
+    color: #d93025 !important;
+}
+
+.open-btn {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    border-radius: 4px !important;
+    padding: 0 20px !important;
+    box-shadow: none !important;
+    background-color: #1a73e8 !important;
+    color: white !important;
+}
+
+.open-btn:hover {
+    background-color: #1557b0 !important;
+}
+
+.flex-spacer {
+    flex: 1 1 auto;
+}

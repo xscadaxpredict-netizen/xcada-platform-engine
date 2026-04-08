@@ -1,0 +1,95 @@
+﻿[dotenv@17.2.3] injecting env (4) from .env -- tip: ≡ƒöÉ prevent building .env in docker: https://dotenvx.com/prebuild
+[dotenv@17.2.3] injecting env (0) from .env -- tip: ΓÜÖ∩╕Å  suppress all logs with { quiet: true }
+[Auth] Init args: {
+  _secretCode: 'PLATFORM_ENGINE_SECRET_KEY_2026',
+  _tokenExpires: 86400,
+  type1: 'string',
+  type2: 'number'
+}
+Platform Engine Server running on port 5000
+node : users.usrstora
+ge-init failed 
+TypeError [ERR_INVALI
+D_ARG_TYPE]: The 
+"path" argument must 
+be of type string. 
+Received undefined
+At line:1 char:1
++ node index.js 2>&1 
+| Out-File -FilePath 
+server_final.log 
+-Encoding ut ...
++ ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo   
+           : NotSpe  
+  cified: (users.u   
+ srstorag...eived    
+ undefined:Strin    
+g) [], RemoteExc    
+eption
+    + FullyQualified 
+   ErrorId : Native  
+  CommandError
+ 
+node:internal/errors:
+496
+    ErrorCaptureStack
+Trace(err);
+    ^
+
+TypeError [ERR_INVALI
+D_ARG_TYPE]: The 
+"path" argument must 
+be of type string. 
+Received undefined
+    at new NodeError 
+(node:internal/errors
+:405:5)
+    at 
+validateString (node:
+internal/validators:1
+62:11)
+    at Object.join 
+(node:path:447:7)
+    at C:\Users\user\
+Desktop\new platformb
+uild\platform-engine\
+platform-engine\serve
+r\src\core\users\usrs
+torage.js:35:27
+    at new Promise 
+(<anonymous>)
+    at _bind (C:\User
+s\user\Desktop\new pl
+atformbuild\platform-
+engine\platform-engin
+e\server\src\core\use
+rs\usrstorage.js:34:1
+2)
+    at Object.init (C
+:\Users\user\Desktop\
+new platformbuild\pla
+tform-engine\platform
+-engine\server\src\co
+re\users\usrstorage.j
+s:27:12)
+    at C:\Users\user\
+Desktop\new platformb
+uild\platform-engine\
+platform-engine\serve
+r\src\core\users\user
+s.service.js:28:20
+    at new Promise 
+(<anonymous>)
+    at Object.init (C
+:\Users\user\Desktop\
+new platformbuild\pla
+tform-engine\platform
+-engine\server\src\co
+re\users\users.servic
+e.js:27:12) {
+  code: 'ERR_INVALID_
+ARG_TYPE'
+}
+
+Node.js v18.20.8

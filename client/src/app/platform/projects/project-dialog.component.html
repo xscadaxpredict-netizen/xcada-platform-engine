@@ -1,0 +1,173 @@
+<h2 mat-dialog-title>{{ isEdit ? ('Projects.Edit' | translate) : ('Projects.Create' | translate) }}</h2>
+
+<mat-dialog-content class="mat-typography">
+    <form [formGroup]="form" class="flex flex-col gap-5 pt-3">
+        <!-- Capacity Preview - Refined for AWS Look -->
+        <div class="capacity-preview-box" *ngIf="!isProvider && !isEdit">
+            <div class="preview-header">
+                <mat-icon class="preview-icon">info_outline</mat-icon>
+                <span>{{ 'Projects.CapacityRemaining' | translate }}</span>
+                <span class="spacer"></span>
+                <mat-spinner diameter="16" *ngIf="isLoadingCapacity"></mat-spinner>
+            </div>
+            <div class="preview-grid flex-wrap grid-cols-2 md:grid-cols-4 whitespace-nowrap gap-y-2">
+                <div class="preview-item">
+                    <label>{{ 'platform.usage.projects' | translate }}</label>
+                    <span [class.text-danger]="remainingProjects <= 0" class="value">{{ remainingProjects }}</span>
+                </div>
+                <div class="preview-item border-l">
+                    <label>{{ 'platform.usage.tags' | translate }}</label>
+                    <span class="value">{{ remainingTags }}</span>
+                </div>
+                <div class="preview-item border-l">
+                    <label>{{ 'platform.usage.devices' | translate }}</label>
+                    <span class="value">{{ remainingDevices }}</span>
+                </div>
+                <div class="preview-item border-l">
+                    <label>Views</label>
+                    <span class="value">{{ remainingViews }}</span>
+                </div>
+            </div>
+            <div class="error-msg-mini" *ngIf="remainingProjects <= 0">
+                <mat-icon>warning</mat-icon>
+                <span>{{ 'Projects.LimitReached' | translate }}</span>
+            </div>
+        </div>
+
+        <mat-form-field appearance="outline" class="w-full">
+            <mat-label>{{ 'Projects.Name' | translate }}</mat-label>
+            <input matInput formControlName="name" placeholder="My Enterprise Project" required>
+            <mat-error *ngIf="form.get('name').hasError('required')">
+                {{ 'Projects.NameRequired' | translate }}
+            </mat-error>
+        </mat-form-field>
+
+        <div class="grid grid-cols-2 gap-4">
+            <mat-form-field appearance="outline" class="w-full">
+                <mat-label>{{ 'Projects.Tags' | translate }}</mat-label>
+                <input matInput type="number" formControlName="maxTags" placeholder="1000" min="0" required>
+                <mat-hint>{{ 'platform.plans.maxTags' | translate }}</mat-hint>
+                <mat-error *ngIf="form.get('maxTags').hasError('max')">
+                    {{ 'Projects.ExceedsCapacity' | translate: { value: remainingTags } }}
+                </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+                <mat-label>{{ 'Projects.Devices' | translate }}</mat-label>
+                <input matInput type="number" formControlName="maxDevices" placeholder="50" min="0" required>
+                <mat-hint>{{ 'platform.plans.maxDevices' | translate }}</mat-hint>
+                <mat-error *ngIf="form.get('maxDevices').hasError('max')">
+                    {{ 'Projects.ExceedsCapacity' | translate: { value: remainingDevices } }}
+                </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+                <mat-label>Views</mat-label>
+                <input matInput type="number" formControlName="maxViews" placeholder="2" min="0" required>
+                <mat-hint>Max Views for this project</mat-hint>
+                <mat-error *ngIf="form.get('maxViews').hasError('max')">
+                    Capacity exceeded. Organization has {{ remainingViews }} remaining.
+                </mat-error>
+            </mat-form-field>
+        </div>
+    </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="pb-3 pr-3">
+    <button mat-button (click)="onCancel()" [disabled]="isSubmitting" class="uppercase-btn">
+        {{ 'platform.common.cancel' | translate }}
+    </button>
+    <button mat-raised-button color="primary" (click)="onSubmit()"
+        [disabled]="form.invalid || isSubmitting || (!isProvider && !isEdit && remainingProjects <= 0)" cdkFocusInitial
+        class="uppercase-btn px-4">
+        <mat-spinner diameter="20" *ngIf="isSubmitting" class="mr-2"></mat-spinner>
+        {{ isEdit ? ('platform.common.save' | translate) : ('dlg.create' | translate) }}
+    </button>
+</mat-dialog-actions>
+
+<style>
+    .capacity-preview-box {
+        background-color: #f8f9fa;
+        border: 1px solid var(--fuxa-border);
+        border-radius: 6px;
+        padding: 12px;
+        margin-bottom: 8px;
+    }
+
+    .preview-header {
+        display: flex;
+        align-items: center;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--fuxa-text-secondary);
+        margin-bottom: 12px;
+        gap: 6px;
+    }
+
+    .preview-icon {
+        font-size: 16px;
+        width: 16px;
+        height: 16px;
+    }
+
+    .preview-grid {
+        display: flex;
+        text-align: center;
+        width: 100%;
+    }
+    .preview-item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .preview-item label {
+        font-size: 0.65rem;
+        color: var(--fuxa-text-secondary);
+        text-transform: uppercase;
+    }
+
+    .preview-item .value {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--fuxa-text);
+    }
+
+    .border-l {
+        border-left: 1px solid var(--fuxa-border);
+    }
+
+    .text-danger {
+        color: var(--fuxa-accent) !important;
+    }
+
+    .error-msg-mini {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--fuxa-accent);
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px dashed var(--fuxa-border);
+    }
+
+    .error-msg-mini mat-icon {
+        font-size: 14px;
+        width: 14px;
+        height: 14px;
+    }
+
+    .spacer {
+        flex: 1 1 auto;
+    }
+
+    .uppercase-btn {
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+</style>

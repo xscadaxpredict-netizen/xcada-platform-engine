@@ -1,0 +1,16 @@
+Project Creation Verification Results:
+
+--- Testing Provider (The Boss) (admin) ---
+SUCCESS: Project 'Test Project admin' created for Org ID: aa6d6b6a-9f91-425d-9db1-80365079038c
+CLEANUP: Project deleted.
+
+--- Testing Broker (Suspended Sub) (shashank) ---
+EXPECTED/ERROR: No active subscription found for your organization.
+
+--- Testing Broker (Active Sub) (shiva) ---
+SUCCESS: Project 'Test Project shiva' created for Org ID: 102ef760-709c-4604-99b9-ab0d4a07f34f
+CLEANUP: Project deleted.
+
+--- Testing Cross-Org Scoping (Provider trying to create for broker org) ---
+RESULT: Project created for Org ID: aa6d6b6a-9f91-425d-9db1-80365079038c
+VERIFIED: Project was FORCED to Provider's own org.

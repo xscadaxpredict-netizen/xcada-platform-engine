@@ -1,0 +1,9 @@
+
+Testing Provider project creation (User: provider_admin, Org: Provider Org):
+ SUCCESS: created project ID 0fad3b2a-168c-4109-87fb-9c82003406c3
+
+Testing Broker project creation (User: shashank, Org: paramenviro):
+ FAILED: No active subscription found for your organization.
+
+Testing Client project creation (User: ikea, Org: kohli):
+ SUCCESS: created project ID c3aead1c-c6fd-4ea1-af0b-c21419cac631

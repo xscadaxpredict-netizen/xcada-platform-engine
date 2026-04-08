@@ -1,0 +1,146 @@
+/* Subscription List - Premium Dark Theme */
+.list-container {
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.header-section h2 {
+    font-size: 2rem;
+    margin: 0;
+    background: linear-gradient(to right, #234063, #234063);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.table-container {
+    background-color: var(--fuxa-panel);
+    border-radius: 12px;
+    border: 1px solid var(--fuxa-border);
+    overflow: hidden;
+    box-shadow: var(--fuxa-shadow);
+}
+
+/* Table Styles */
+table {
+    width: 100%;
+}
+
+.mat-header-cell {
+    background-color: #1a2333;
+    color: var(--fuxa-text);
+    font-weight: 600;
+}
+
+.org-name {
+    font-weight: 600;
+    color: var(--fuxa-text);
+}
+
+.plan-badge {
+    background-color: rgba(236, 114, 17, 0.1);
+    color: var(--fuxa-primary);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+/* Usage Stats Cell */
+.mat-column-organization {
+    flex: 2;
+}
+
+.mat-column-plan {
+    flex: 1.5;
+}
+
+.mat-column-usage {
+    flex: 3;
+}
+
+/* Give usage more space */
+.mat-column-period {
+    flex: 2;
+}
+
+.mat-column-status {
+    flex: 1;
+}
+
+.usage-stats-cell {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.usage-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background-color: var(--fuxa-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: var(--fuxa-text-secondary);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.usage-item mat-icon {
+    font-size: 16px;
+    height: 16px;
+    width: 16px;
+    color: var(--fuxa-text-accent);
+}
+
+.period-text {
+    font-family: monospace;
+    color: var(--fuxa-text-secondary);
+    font-size: 0.85rem;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.status-badge.active {
+    background-color: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbb;
+}
+
+.status-badge.suspended {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #ef4444;
+}
+
+.element-row:hover {
+    background-color: var(--fuxa-panel-hover);
+}
+
+.loading-shade {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.15);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
