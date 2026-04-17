@@ -1,53 +1,5 @@
-# Dependencies
 node_modules/
 client/node_modules/
 server/node_modules/
-
-# Environment - NEVER commit real .env, use .env.example
+dist/
 .env
-
-# Angular build output - KEEP client/dist/ tracked so Linux doesn't need Angular installed
-# dist/  <-- intentionally commented out
-
-# Database files - platform.db IS committed (production data)
-# DO NOT commit users.fuxap.db (xplbs rbac manages its own db)
-server/prisma/users.fuxap.db
-server/users.fuxap.db
-
-# Crash & debug logs (auto-generated, not needed in git)
-server/crash.log
-server/debug.log
-server/error.log
-server/server.log
-server/server_crash.log
-server/server_final.log
-server/server_utf8.log
-server/auth_error.log
-server/rbac_error.log
-server/prisma_err.log
-server/prisma_err_utf8.log
-server/jwt_debug.log
-server/debug_users_ctrl.log
-server/debug_users_ctrl_abs.log
-server/imports_final.log
-server/imports_log.txt
-
-# Debug output text files
-server/capacity_out.txt
-server/db_out.txt
-server/db_out2.txt
-server/out_generate.txt
-server/project_creation_verification.txt
-server/project_test_out.txt
-server/project_test_out_utf8.txt
-server/subs_output.txt
-server/subs_utf8.txt
-server/users_detailed.txt
-server/users_detailed_utf8.txt
-server/error_log.txt
-server/prisma_error.txt
-server/sub_diagnostic.txt
-server/login-response.json
-
-# Runtime temp files
-server/runtime-data/*/projects/*/views/tmp/

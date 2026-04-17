@@ -15,7 +15,7 @@ const fs = require('fs');
 process.on('uncaughtException', (err) => {
   console.error('UNCAUGHT EXCEPTION:', err);
   try {
-    fs.appendFileSync(require('path').join(__dirname, 'crash.log'), `[${new Date().toISOString()}] UNCAUGHT EXCEPTION: ${err.stack}\n`);
+    fs.appendFileSync('crash.log', `[${new Date().toISOString()}] UNCAUGHT EXCEPTION: ${err.stack}\n`);
   } catch (e) { console.error('Failed to write crash log', e); }
   // process.exit(1); // Optional: keep running for debug or exit
 });
@@ -24,13 +24,14 @@ process.on('unhandledRejection', (reason, promise) => {
   console.error('UNHANDLED REJECTION:', reason);
   try {
     const stack = reason instanceof Error ? reason.stack : reason;
-    fs.appendFileSync(require('path').join(__dirname, 'crash.log'), `[${new Date().toISOString()}] UNHANDLED REJECTION: ${stack}\n`);
+    fs.appendFileSync('crash.log', `[${new Date().toISOString()}] UNHANDLED REJECTION: ${stack}\n`);
   } catch (e) { console.error('Failed to write crash log', e); }
 });
 
 // Middleware
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
 // --- Platform Core Services ---
 const authController = require('./src/core/auth/auth.controller');
@@ -94,13 +95,20 @@ const io = new Server(server, {
 });
 
 // Serve static frontend files
-const clientPath = path.join(__dirname, '../client/dist/client');
-app.use(express.static(clientPath));
+const clientPath = process.env.CLIENT_PATH || path.join(__dirname, '../client/dist/client');
+if (fs.existsSync(clientPath)) {
+  app.use(express.static(clientPath));
 
-// For all other routes, send the index.html file to support Angular routing
-app.get('*', (req, res) => {
-  res.sendFile(path.join(clientPath, 'index.html'));
-});
+  // For all other routes, send the index.html file to support Angular routing
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(clientPath, 'index.html'));
+  });
+} else {
+  console.warn(`[WARNING] Client path not found dynamically resolving to empty or 404: ${clientPath}`);
+  app.get('*', (req, res) => {
+    res.status(404).send('Frontend build not found on server.');
+  });
+}
 
 io.on('connection', (socket) => {
   console.log('a user connected');
@@ -109,6 +117,6 @@ io.on('connection', (socket) => {
   });
 });
 
-server.listen(port, '0.0.0.0', () => {
+server.listen(port, () => {
   console.log(`Platform Engine Server running on port ${port}`);
 });
