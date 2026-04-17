@@ -8,14 +8,14 @@ const dotenv = require('dotenv');
 dotenv.config();
 
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
 
 const fs = require('fs');
 
 process.on('uncaughtException', (err) => {
   console.error('UNCAUGHT EXCEPTION:', err);
   try {
-    fs.appendFileSync('crash.log', `[${new Date().toISOString()}] UNCAUGHT EXCEPTION: ${err.stack}\n`);
+    fs.appendFileSync(require('path').join(__dirname, 'crash.log'), `[${new Date().toISOString()}] UNCAUGHT EXCEPTION: ${err.stack}\n`);
   } catch (e) { console.error('Failed to write crash log', e); }
   // process.exit(1); // Optional: keep running for debug or exit
 });
@@ -24,7 +24,7 @@ process.on('unhandledRejection', (reason, promise) => {
   console.error('UNHANDLED REJECTION:', reason);
   try {
     const stack = reason instanceof Error ? reason.stack : reason;
-    fs.appendFileSync('crash.log', `[${new Date().toISOString()}] UNHANDLED REJECTION: ${stack}\n`);
+    fs.appendFileSync(require('path').join(__dirname, 'crash.log'), `[${new Date().toISOString()}] UNHANDLED REJECTION: ${stack}\n`);
   } catch (e) { console.error('Failed to write crash log', e); }
 });
 
@@ -109,6 +109,6 @@ io.on('connection', (socket) => {
   });
 });
 
-server.listen(port, () => {
+server.listen(port, '0.0.0.0', () => {
   console.log(`Platform Engine Server running on port ${port}`);
 });
