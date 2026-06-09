@@ -16,6 +16,7 @@ const orgSubscriptionsService = require('../orgSubscriptions/orgSubscriptions.se
 var secretCode;
 var tokenExpiresIn;
 
+
 module.exports = {
     init: function (_runtime, _secretCode, _tokenExpires) {
         console.log('[Auth] Init args:', { _secretCode, _tokenExpires, type1: typeof _secretCode, type2: typeof _tokenExpires });
@@ -178,7 +179,8 @@ module.exports = {
                     userType: fullUser.userType
                 });
 
-                // 7) Send response
+               
+
                 console.log('[Auth API] Signin Success. User:', userData.username, 'OrgType:', userData.orgType);
                 return res.json({
                     status: 'success',
@@ -197,6 +199,8 @@ module.exports = {
                 });
             }
         });
+
+        
 
         return authApp;
     }

@@ -42,6 +42,7 @@ const organizationsController = require('./src/core/organizations/organizations.
 const subscriptionPlansController = require('./src/core/subscriptions/subscriptionPlans.controller');
 const orgSubscriptionsController = require('./src/core/orgSubscriptions/orgSubscriptions.controller');
 const projectsController = require('./src/core/projects/projects.controller');
+const usageSyncService = require('./src/core/fuxa/usageSync.service');
 const platformConfig = require('./src/config/platform.config');
 
 // Initialize Services (Mocking Runtime for now)
@@ -119,4 +120,5 @@ io.on('connection', (socket) => {
 
 server.listen(port, () => {
   console.log(`Platform Engine Server running on port ${port}`);
+  usageSyncService.startSync(10000); // Poll running FUXA containers every 10 seconds
 });

@@ -42,4 +42,17 @@ export class ProjectService {
     removeProjectUser(projectId: string, userId: string): Observable<any> {
         return this.http.delete<any>(`${this.apiUrl}/${projectId}/users/${userId}`);
     }
+
+    // Docker Orchestration APIs
+    launch(id: string): Observable<any> {
+        return this.http.post<any>(`${this.apiUrl}/${id}/launch`, {});
+    }
+
+    stop(id: string): Observable<any> {
+        return this.http.post<any>(`${this.apiUrl}/${id}/stop`, {});
+    }
+
+    getStatus(id: string): Observable<any> {
+        return this.http.get<any>(`${this.apiUrl}/${id}/status`);
+    }
 }

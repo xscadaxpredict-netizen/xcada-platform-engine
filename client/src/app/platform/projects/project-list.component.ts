@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatSort } from '@angular/material/sort';
 import { MatDialog } from '@angular/material/dialog';
@@ -16,12 +16,13 @@ import { PlatformService } from '../../_services/platform.service';
     templateUrl: './project-list.component.html',
     styleUrls: ['./project-list.component.css']
 })
-export class ProjectListComponent implements OnInit {
+export class ProjectListComponent implements OnInit, OnDestroy {
     displayedColumns = ['name', 'status', 'tagsUsage', 'devicesUsage', 'viewsUsage', 'actions'];
     dataSource = new MatTableDataSource<any>([]);
     isLoading = false;
     currentOrgId: string;
     isProjectUser = false;
+    private refreshTimer: any;
 
     orgTagsUsed = 0;
     orgTagsTotal = 0;
@@ -48,14 +49,24 @@ export class ProjectListComponent implements OnInit {
         this.currentOrgId = user?.orgId;
         this.isProjectUser = user?.userType === 'project';
         this.loadData();
+        this.refreshTimer = setInterval(() => this.loadData(true), 5000);
+    }
+
+    ngOnDestroy(): void {
+        if (this.refreshTimer) {
+            clearInterval(this.refreshTimer);
+            this.refreshTimer = null;
+        }
     }
 
     ngAfterViewInit() {
         this.dataSource.sort = this.sort;
     }
 
-    loadData() {
-        this.isLoading = true;
+    loadData(silent = false) {
+        if (!silent) {
+            this.isLoading = true;
+        }
 
         // Load org subscription info for the progress bar at the top
         if (this.currentOrgId) {
@@ -77,22 +88,37 @@ export class ProjectListComponent implements OnInit {
 
         this.projectService.getAll().subscribe({
             next: (projects: any[]) => {
-                this.dataSource.data = projects.map((p, index) => ({
+                this.dataSource.data = projects.map((p) => ({
                     ...p,
-                    // Injecting a dummy status for project user cards
-                    runningStatus: index % 2 === 0 ? 'running' : 'stopped'
+                    runningStatus: 'loading'
                 }));
+
+                // Fetch real status for each project
+                this.dataSource.data.forEach(p => {
+                    this.projectService.getStatus(p.id).subscribe({
+                        next: (res: any) => {
+                            p.runningStatus = res.running ? 'running' : 'stopped';
+                        },
+                        error: () => {
+                            p.runningStatus = 'stopped';
+                        }
+                    });
+                });
 
                 // Calculate allocated tags/devices/views from projects
                 this.orgTagsUsed = projects.reduce((sum, p) => sum + (p.maxTags || 0), 0);
                 this.orgDevicesUsed = projects.reduce((sum, p) => sum + (p.maxDevices || 0), 0);
                 this.orgViewsUsed = projects.reduce((sum, p) => sum + (p.maxViews || 0), 0);
 
-                this.isLoading = false;
+                if (!silent) {
+                    this.isLoading = false;
+                }
             },
             error: (err) => {
-                this.toastr.error('Failed to load projects');
-                this.isLoading = false;
+                if (!silent) {
+                    this.toastr.error('Failed to load projects');
+                    this.isLoading = false;
+                }
             }
         });
     }
@@ -179,16 +205,36 @@ export class ProjectListComponent implements OnInit {
         });
     }
 
-    // Dummy Actions for Project Users
     onStartProject(project: any) {
         this.toastr.info(`Starting project ${project.name}...`);
+        this.projectService.launch(project.id).subscribe({
+            next: () => {
+                this.toastr.success(`Project started successfully`);
+                this.loadData();
+            },
+            error: (err) => this.toastr.error('Failed to start project: ' + (err.error?.message || err.message))
+        });
     }
 
     onStopProject(project: any) {
         this.toastr.info(`Stopping project ${project.name}...`);
+        this.projectService.stop(project.id).subscribe({
+            next: () => {
+                this.toastr.success(`Project stopped successfully`);
+                this.loadData();
+            },
+            error: (err) => this.toastr.error('Failed to stop project: ' + (err.error?.message || err.message))
+        });
     }
 
-    onOpenProject(project: any) {
-        this.toastr.info(`Opening project ${project.name}...`);
+        onOpenProject(project: any) {
+        this.toastr.info(`Launching project ${project.name}...`);
+        this.projectService.launch(project.id).subscribe({
+            next: (res: any) => {
+                const url = `${window.location.protocol}//${window.location.hostname}:${res.port}`;
+                window.open(url, '_blank');
+            },
+            error: (err) => this.toastr.error('Failed to open project: ' + (err.error?.message || err.message))
+        });
     }
 }

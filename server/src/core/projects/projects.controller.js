@@ -8,6 +8,9 @@
 const express = require('express');
 const projectsService = require('./projects.service');
 const organizationsService = require('../organizations/organizations.service');
+const fuxaLifecycleService = require('../fuxa/fuxaLifecycle.service');
+const fuxaLimitService = require('../fuxa/fuxaLimit.service');
+const usageSyncService = require('../fuxa/usageSync.service');
 
 var runtime;
 var secureFnc;
@@ -59,7 +62,9 @@ module.exports = {
         app.get('/', secureFnc, async (req, res) => {
             try {
                 const actor = await resolveUserContext(req);
-                const projects = await projectsService.listProjects(actor);
+                let projects = await projectsService.listProjects(actor);
+                await Promise.all(projects.map(project => usageSyncService.syncProject(project.id)));
+                projects = await projectsService.listProjects(actor);
                 res.json(projects);
             } catch (err) {
                 runtime.logger.error(`GET /api/projects error: ${err.message}`);
@@ -75,6 +80,18 @@ module.exports = {
             try {
                 const actor = await resolveUserContext(req);
                 const project = await projectsService.updateProject(req.params.id, req.body, actor);
+                if (
+                    req.body.maxTags !== undefined ||
+                    req.body.maxDevices !== undefined ||
+                    req.body.maxViews !== undefined
+                ) {
+                    await fuxaLimitService.updateLimits(project.orgId, project.id, {
+                        memoryMB: 512,
+                        maxTags: project.maxTags,
+                        maxDevices: project.maxDevices,
+                        maxViews: project.maxViews
+                    });
+                }
                 res.json(project);
             } catch (err) {
                 runtime.logger.error(`PUT /api/projects/${req.params.id} error: ${err.message}`);
@@ -154,6 +171,60 @@ module.exports = {
             } catch (err) {
                 runtime.logger.error(`DELETE /api/projects/${req.params.id}/users/${req.params.userId} error: ${err.message}`);
                 res.status(err.statusCode || 400).json({ error: 'remove_user_error', message: err.message });
+            }
+        });
+
+        /**
+         * GET /api/projects/:id/status
+         * Get project docker container status
+         */
+        app.get('/:id/status', secureFnc, async (req, res) => {
+            try {
+                const actor = await resolveUserContext(req);
+                await projectsService.getProjectById(req.params.id, actor); // check access
+                const status = await fuxaLifecycleService.getStatus(req.params.id);
+                res.json(status);
+            } catch (err) {
+                runtime.logger.error(`GET /api/projects/${req.params.id}/status error: ${err.message}`);
+                res.status(err.statusCode || 400).json({ error: 'get_status_error', message: err.message });
+            }
+        });
+
+        /**
+         * POST /api/projects/:id/launch
+         * Start project docker container
+         */
+        app.post('/:id/launch', secureFnc, async (req, res) => {
+            try {
+                const actor = await resolveUserContext(req);
+                const project = await projectsService.getProjectById(req.params.id, actor);
+                const limits = { memoryMB: 512, maxTags: project.maxTags, maxDevices: project.maxDevices, maxViews: project.maxViews }; 
+                
+                // Write limits dynamically so FUXA can read them
+                await fuxaLimitService.updateLimits(project.orgId, project.id, limits);
+
+                const result = await fuxaLifecycleService.startProject(project.orgId, project.id, limits);
+                usageSyncService.syncProject(project.id).catch(() => {});
+                res.json({success: true,status: 'started',port: result.port});
+            } catch (err) {
+                runtime.logger.error(`POST /api/projects/${req.params.id}/launch error: ${err.message}`);
+                res.status(err.statusCode || 400).json({ error: 'launch_error', message: err.message });
+            }
+        });
+
+        /**
+         * POST /api/projects/:id/stop
+         * Stop project docker container
+         */
+        app.post('/:id/stop', secureFnc, async (req, res) => {
+            try {
+                const actor = await resolveUserContext(req);
+                await projectsService.getProjectById(req.params.id, actor);
+                await fuxaLifecycleService.stopProject(req.params.id);
+                res.json({ success: true, status: 'stopped' });
+            } catch (err) {
+                runtime.logger.error(`POST /api/projects/${req.params.id}/stop error: ${err.message}`);
+                res.status(err.statusCode || 400).json({ error: 'stop_error', message: err.message });
             }
         });
 
