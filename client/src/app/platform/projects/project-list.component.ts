@@ -227,11 +227,20 @@ export class ProjectListComponent implements OnInit, OnDestroy {
         });
     }
 
-        onOpenProject(project: any) {
+    onOpenProject(project: any) {
         this.toastr.info(`Launching project ${project.name}...`);
         this.projectService.launch(project.id).subscribe({
             next: (res: any) => {
-                const url = `${window.location.protocol}//${window.location.hostname}:${res.port}`;
+                let url = res.url || `${window.location.protocol}//${window.location.hostname}:${res.port}`;
+                const userJson = localStorage.getItem('currentUser');
+                if (userJson) {
+                    try {
+                        const ssoParam = encodeURIComponent(btoa(unescape(encodeURIComponent(userJson))));
+                        url += `${url.includes('?') ? '&' : '?'}sso=${ssoParam}`;
+                    } catch (e) {
+                        console.error('Failed to encode SSO token:', e);
+                    }
+                }
                 window.open(url, '_blank');
             },
             error: (err) => this.toastr.error('Failed to open project: ' + (err.error?.message || err.message))

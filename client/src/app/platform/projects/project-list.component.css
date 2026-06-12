@@ -351,3 +351,36 @@ table {
 .flex-spacer {
     flex: 1 1 auto;
 }
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-menu-btn {
+    width: 32px !important;
+    height: 32px !important;
+    line-height: 32px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-menu-btn mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+}
+
+.open-btn[disabled] {
+    background-color: rgba(0, 0, 0, 0.08) !important;
+    color: rgba(0, 0, 0, 0.3) !important;
+    cursor: not-allowed !important;
+}
+
+.action-btn[disabled] {
+    color: rgba(0, 0, 0, 0.26) !important;
+    opacity: 0.6;
+    cursor: not-allowed !important;
+}

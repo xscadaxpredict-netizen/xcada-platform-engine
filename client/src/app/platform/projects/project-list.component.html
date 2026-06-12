@@ -54,175 +54,91 @@
         </mat-card-content>
     </mat-card>
 
-    <!-- Table Layout for Admins/Org Users -->
-    <div class="table-container mat-elevation-z8" *ngIf="!isProjectUser">
+    <!-- Card Layout for All Users -->
+    <div class="project-cards-grid">
         <div class="loading-shade" *ngIf="isLoading">
-            <mat-spinner></mat-spinner>
+            <mat-spinner diameter="40"></mat-spinner>
         </div>
 
-        <table mat-table [dataSource]="dataSource" matSort>
-
-            <ng-container matColumnDef="name">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header> {{ 'Projects.Name' | translate }} </th>
-                <td mat-cell *matCellDef="let row">
-                    <div class="font-medium text-base mb-1">{{row.name}}</div>
-                    <div class="text-xs text-secondary-fuxa">ID: {{row.id}}</div>
-                </td>
-            </ng-container>
-
-            <ng-container matColumnDef="status">
-                <th mat-header-cell *matHeaderCellDef mat-sort-header> {{ 'Projects.Status' | translate }} </th>
-                <td mat-cell *matCellDef="let row">
-                    <span class="status-badge" [ngClass]="row.status">
-                        {{ row.status | uppercase }}
-                    </span>
-                </td>
-            </ng-container>
-
-            <ng-container matColumnDef="tagsUsage">
-                <th mat-header-cell *matHeaderCellDef> {{ 'platform.usage.tags' | translate }} </th>
-                <td mat-cell *matCellDef="let row">
-                    <div class="progress-container">
-                        <div class="progress-labels text-xs">
-                            <span class="font-bold">{{ row.usedTags || 0 }}</span>
-                            <span class="text-secondary-fuxa">/ {{ row.maxTags || 0 }}</span>
+        <mat-card class="premium-project-card" *ngFor="let project of dataSource.data">
+            <mat-card-header class="card-header">
+                <div class="header-content">
+                    <mat-card-title class="project-title" [matTooltip]="project.name">{{ project.name }}</mat-card-title>
+                    <div class="header-right">
+                        <div class="status-container">
+                            <span class="pulse-indicator" [ngClass]="project.runningStatus"></span>
+                            <span class="status-text" [ngClass]="project.runningStatus">{{ project.runningStatus | titlecase }}</span>
                         </div>
-                        <mat-progress-bar mode="determinate"
-                            [value]="(row.usedTags / row.maxTags) * 100 || 0"></mat-progress-bar>
+                        <button mat-icon-button [matMenuTriggerFor]="cardMenu" class="admin-menu-btn">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                        <mat-menu #cardMenu="matMenu">
+                            <button mat-menu-item (click)="onViewProject(project)">
+                                <mat-icon>visibility</mat-icon>
+                                <span>{{ 'Projects.Details' | translate }}</span>
+                            </button>
+                            <button mat-menu-item (click)="onEditProject(project)" *ngIf="!isProjectUser">
+                                <mat-icon>edit</mat-icon>
+                                <span>{{ 'Projects.Edit' | translate }}</span>
+                            </button>
+                            <button mat-menu-item (click)="onDeleteProject(project)" *ngIf="!isProjectUser" class="text-red-500">
+                                <mat-icon color="warn">delete</mat-icon>
+                                <span>{{ 'Projects.Delete' | translate }}</span>
+                            </button>
+                        </mat-menu>
                     </div>
-                </td>
-            </ng-container>
+                </div>
+            </mat-card-header>
 
-            <ng-container matColumnDef="devicesUsage">
-                <th mat-header-cell *matHeaderCellDef> {{ 'platform.usage.devices' | translate }} </th>
-                <td mat-cell *matCellDef="let row">
-                    <div class="progress-container">
-                        <div class="progress-labels text-xs">
-                            <span class="font-bold">{{ row.usedDevices || 0 }}</span>
-                            <span class="text-secondary-fuxa">/ {{ row.maxDevices || 0 }}</span>
-                        </div>
-                        <mat-progress-bar mode="determinate" [value]="(row.usedDevices / row.maxDevices) * 100 || 0"
-                            color="accent"></mat-progress-bar>
+            <mat-card-content class="card-body">
+                <div class="usage-metric">
+                    <div class="metric-header">
+                        <span class="metric-label">Tags</span>
+                        <span class="metric-value">{{ project.usedTags || 0 }} / {{ project.maxTags || 0 }}</span>
                     </div>
-                </td>
-            </ng-container>
+                    <mat-progress-bar class="custom-progress" mode="determinate"
+                        [value]="(project.usedTags / project.maxTags) * 100 || 0"></mat-progress-bar>
+                </div>
 
-            <ng-container matColumnDef="viewsUsage">
-                <th mat-header-cell *matHeaderCellDef> Views </th>
-                <td mat-cell *matCellDef="let row">
-                    <div class="progress-container">
-                        <div class="progress-labels text-xs">
-                            <span class="font-bold">{{ row.usedViews || 0 }}</span>
-                            <span class="text-secondary-fuxa">/ {{ row.maxViews || 0 }}</span>
-                        </div>
-                        <mat-progress-bar mode="determinate" [value]="(row.usedViews / row.maxViews) * 100 || 0"
-                            color="primary"></mat-progress-bar>
+                <div class="usage-metric mt-16">
+                    <div class="metric-header">
+                        <span class="metric-label">Devices</span>
+                        <span class="metric-value">{{ project.usedDevices || 0 }} / {{ project.maxDevices || 0 }}</span>
                     </div>
-                </td>
-            </ng-container>
-
-            <ng-container matColumnDef="actions">
-                <th mat-header-cell *matHeaderCellDef></th>
-                <td mat-cell *matCellDef="let row">
-                    <button mat-icon-button [matMenuTriggerFor]="menu"
-                        [attr.aria-label]="'Projects.Actions' | translate">
-                        <mat-icon>more_vert</mat-icon>
-                    </button>
-                    <mat-menu #menu="matMenu">
-                        <button mat-menu-item (click)="onOpenProject(row)">
-                            <mat-icon color="primary">launch</mat-icon>
-                            <span>Open Project</span>
-                        </button>
-                        <mat-divider></mat-divider>
-                        <button mat-menu-item (click)="onViewProject(row)">
-                            <mat-icon>visibility</mat-icon>
-                            <span>{{ 'Projects.Details' | translate }}</span>
-                        </button>
-                        <button mat-menu-item (click)="onEditProject(row)">
-                            <mat-icon>edit</mat-icon>
-                            <span>{{ 'Projects.Edit' | translate }}</span>
-                        </button>
-                        <button mat-menu-item (click)="onDeleteProject(row)" class="text-red-500">
-                            <mat-icon color="warn">delete</mat-icon>
-                            <span>{{ 'Projects.Delete' | translate }}</span>
-                        </button>
-                    </mat-menu>
-                </td>
-            </ng-container>
-
-            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-        </table>
-
-    </div>
-</div>
-
-<!-- Card Layout for Project Users -->
-<div class="project-cards-grid" *ngIf="isProjectUser">
-    <div class="loading-shade" *ngIf="isLoading">
-        <mat-spinner diameter="40"></mat-spinner>
-    </div>
-
-    <mat-card class="premium-project-card" *ngFor="let project of dataSource.data">
-        <mat-card-header class="card-header">
-            <div class="header-content">
-                <mat-card-title class="project-title" [matTooltip]="project.name">{{ project.name }}</mat-card-title>
-                <div class="status-container">
-                    <span class="pulse-indicator" [ngClass]="project.runningStatus"></span>
-                    <span class="status-text" [ngClass]="project.runningStatus">{{ project.runningStatus | titlecase
-                        }}</span>
+                    <mat-progress-bar class="custom-progress devices-progress" mode="determinate"
+                        [value]="(project.usedDevices / project.maxDevices) * 100 || 0"></mat-progress-bar>
                 </div>
-            </div>
-        </mat-card-header>
 
-        <mat-card-content class="card-body">
-            <div class="usage-metric">
-                <div class="metric-header">
-                    <span class="metric-label">Tags</span>
-                    <span class="metric-value">{{ project.usedTags || 0 }} / {{ project.maxTags || 0 }}</span>
+                <div class="usage-metric mt-16">
+                    <div class="metric-header">
+                        <span class="metric-label">Views</span>
+                        <span class="metric-value">{{ project.usedViews || 0 }} / {{ project.maxViews || 0 }}</span>
+                    </div>
+                    <mat-progress-bar class="custom-progress views-progress" mode="determinate"
+                        [value]="(project.usedViews / project.maxViews) * 100 || 0"></mat-progress-bar>
                 </div>
-                <mat-progress-bar class="custom-progress" mode="determinate"
-                    [value]="(project.usedTags / project.maxTags) * 100 || 0"></mat-progress-bar>
-            </div>
+            </mat-card-content>
 
-            <div class="usage-metric mt-16">
-                <div class="metric-header">
-                    <span class="metric-label">Devices</span>
-                    <span class="metric-value">{{ project.usedDevices || 0 }} / {{ project.maxDevices || 0 }}</span>
-                </div>
-                <mat-progress-bar class="custom-progress devices-progress" mode="determinate"
-                    [value]="(project.usedDevices / project.maxDevices) * 100 || 0"></mat-progress-bar>
-            </div>
+            <div class="card-divider"></div>
 
-            <div class="usage-metric mt-16">
-                <div class="metric-header">
-                    <span class="metric-label">Views</span>
-                    <span class="metric-value">{{ project.usedViews || 0 }} / {{ project.maxViews || 0 }}</span>
-                </div>
-                <mat-progress-bar class="custom-progress views-progress" mode="determinate"
-                    [value]="(project.usedViews / project.maxViews) * 100 || 0"></mat-progress-bar>
-            </div>
-        </mat-card-content>
+            <mat-card-actions class="premium-actions">
+                <button class="action-btn start-btn" mat-button (click)="onStartProject(project)" [disabled]="project.runningStatus === 'running' || project.runningStatus === 'loading'">
+                    <mat-icon>play_arrow</mat-icon> Start
+                </button>
+                <button class="action-btn stop-btn" mat-button (click)="onStopProject(project)" [disabled]="project.runningStatus === 'stopped' || project.runningStatus === 'loading'">
+                    <mat-icon>stop</mat-icon> Stop
+                </button>
+                <span class="flex-spacer"></span>
+                <button class="open-btn" mat-flat-button (click)="onOpenProject(project)" [disabled]="project.runningStatus !== 'running'">
+                    Open
+                </button>
+            </mat-card-actions>
+        </mat-card>
 
-        <div class="card-divider"></div>
-
-        <mat-card-actions class="premium-actions">
-            <button class="action-btn start-btn" mat-button (click)="onStartProject(project)">
-                <mat-icon>play_arrow</mat-icon> Start
-            </button>
-            <button class="action-btn stop-btn" mat-button (click)="onStopProject(project)">
-                <mat-icon>stop</mat-icon> Stop
-            </button>
-            <span class="flex-spacer"></span>
-            <button class="open-btn" mat-flat-button (click)="onOpenProject(project)">
-                Open
-            </button>
-        </mat-card-actions>
-    </mat-card>
-
-    <div class="empty-state w-full text-center p-8 text-gray-500 bg-gray-50 rounded-lg border border-gray-100"
-        *ngIf="!isLoading && dataSource.data.length === 0">
-        <mat-icon class="text-4xl mb-2 text-gray-400 opacity-50">folder_off</mat-icon>
-        <p>No projects assigned to you.</p>
+        <div class="empty-state w-full text-center p-8 text-gray-500 bg-gray-50 rounded-lg border border-gray-100"
+            *ngIf="!isLoading && dataSource.data.length === 0">
+            <mat-icon class="text-4xl mb-2 text-gray-400 opacity-50">folder_off</mat-icon>
+            <p>No projects assigned to you.</p>
+        </div>
     </div>
 </div>

@@ -205,7 +205,25 @@ module.exports = {
 
                 const result = await fuxaLifecycleService.startProject(project.orgId, project.id, limits);
                 usageSyncService.syncProject(project.id).catch(() => {});
-                res.json({success: true,status: 'started',port: result.port});
+                const hostHeader = req.get('host') || 'localhost';
+                const hostParts = hostHeader.split(':');
+                const hostName = hostParts[0];
+                const hostPort = hostParts[1] ? `:${hostParts[1]}` : '';
+                
+                let resolvedUrl = '';
+                const isIp = /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/.test(hostName);
+                
+                if (hostName === 'localhost' || hostName === '127.0.0.1') {
+                    resolvedUrl = `${req.protocol}://project-${project.id}.localhost${hostPort}`;
+                } else if (isIp) {
+                    resolvedUrl = `${req.protocol}://project-${project.id}.${hostName}.nip.io${hostPort}`;
+                } else {
+                    resolvedUrl = `${req.protocol}://project-${project.id}.${hostName}${hostPort}`;
+                }
+                
+                runtime.logger.info(`[Launch] Dynamic URL generated for project ${project.id}: "${resolvedUrl}"`);
+
+                res.json({success: true, status: 'started', port: result.port, url: resolvedUrl});
             } catch (err) {
                 runtime.logger.error(`POST /api/projects/${req.params.id}/launch error: ${err.message}`);
                 res.status(err.statusCode || 400).json({ error: 'launch_error', message: err.message });

@@ -4,6 +4,7 @@ const http = require('http');
 const { Server } = require("socket.io");
 const path = require('path');
 const dotenv = require('dotenv');
+const httpProxy = require('http-proxy');
 
 dotenv.config();
 
@@ -11,13 +12,22 @@ const app = express();
 const port = process.env.PORT || 3000;
 
 const fs = require('fs');
+const proxy = httpProxy.createProxyServer({});
+const fuxaDockerService = require('./src/core/fuxa/fuxaDocker.service');
+
+// Helper to extract project ID from host header (e.g. project-123.domain.com or project-123.1.2.3.4.nip.io)
+function getProjectIdFromHost(host) {
+  if (!host) return null;
+  const cleanHost = host.split(':')[0];
+  const match = cleanHost.match(/^project-([a-zA-Z0-9_-]+)\./i);
+  return match ? match[1] : null;
+}
 
 process.on('uncaughtException', (err) => {
   console.error('UNCAUGHT EXCEPTION:', err);
   try {
     fs.appendFileSync('crash.log', `[${new Date().toISOString()}] UNCAUGHT EXCEPTION: ${err.stack}\n`);
   } catch (e) { console.error('Failed to write crash log', e); }
-  // process.exit(1); // Optional: keep running for debug or exit
 });
 
 process.on('unhandledRejection', (reason, promise) => {
@@ -26,6 +36,39 @@ process.on('unhandledRejection', (reason, promise) => {
     const stack = reason instanceof Error ? reason.stack : reason;
     fs.appendFileSync('crash.log', `[${new Date().toISOString()}] UNHANDLED REJECTION: ${stack}\n`);
   } catch (e) { console.error('Failed to write crash log', e); }
+});
+
+// Dynamic Reverse Proxy Middleware for Project Subdomains (HTTP)
+app.use(async (req, res, next) => {
+  const projectId = getProjectIdFromHost(req.headers.host);
+  if (projectId) {
+    console.log(`[Proxy HTTP] Incoming subdomain request. Host: "${req.headers.host}", Project ID: "${projectId}", Path: "${req.url}"`);
+    try {
+      const hostPort = await fuxaDockerService.getContainerPort(projectId);
+      if (hostPort) {
+        const target = `http://127.0.0.1:${hostPort}`;
+        console.log(`[Proxy HTTP] Dynamic routing to container target: "${target}"`);
+        proxy.web(req, res, { target }, (err) => {
+          console.error(`[Proxy HTTP] [ERROR] Failed to proxy HTTP request for project ${projectId} (Port: ${hostPort}):`, err.message);
+          res.status(502).json({
+            error: 'proxy_failed',
+            message: `Could not connect to project container. Ensure the project is started in the platform dashboard.`,
+            details: err.message
+          });
+        });
+        return; // Handled by proxy, do not call next()
+      } else {
+        console.warn(`[Proxy HTTP] [WARNING] Container port not found for project ID: "${projectId}". Is the container started?`);
+        res.status(404).send(`Project container "${projectId}" is not running or does not exist. Please start the project from the Platform Engine dashboard.`);
+        return;
+      }
+    } catch (error) {
+      console.error(`[Proxy HTTP] [CRITICAL ERROR] Exception while resolving container port for project ${projectId}:`, error);
+      res.status(500).json({ error: 'routing_error', message: 'Internal server error resolving project route.', details: error.message });
+      return;
+    }
+  }
+  next();
 });
 
 // Middleware
@@ -59,11 +102,9 @@ const secureFnc = jwtMiddleware.verifyToken;
 const checkGroupsFnc = (req) => req.userGroups || 0; // Legacy controllers check groups bitmask
 
 // Initialize Auth with Config
-// Auth Controller init(runtime, secret, expires)
 authController.init(runtimeMock, platformConfig.jwtSecret, platformConfig.jwtExpiresIn);
 
 // Initialize Other Controllers
-// Most take (runtime, secureFnc, checkGroupsFnc)
 usersController.init(runtimeMock, secureFnc, checkGroupsFnc);
 rbacController.init(runtimeMock, secureFnc, checkGroupsFnc);
 organizationsController.init(runtimeMock, secureFnc, checkGroupsFnc);
@@ -72,20 +113,13 @@ orgSubscriptionsController.init(runtimeMock, secureFnc, checkGroupsFnc);
 projectsController.init(runtimeMock, secureFnc, checkGroupsFnc);
 
 // --- Mount Routes ---
-// Auth
 app.use('/', authController.app());
-
-// Users & RBAC
-// Users & RBAC
-app.use('/', usersController.app()); // usersController defines /api/users and /api/roles internally
-app.use('/api/rbac', rbacController.app()); // Note: rbac export is .app()
-
-// Organizations & Subscriptions
+app.use('/', usersController.app()); 
+app.use('/api/rbac', rbacController.app()); 
 app.use('/api/organizations', organizationsController.app());
 app.use('/api/subscription-plans', subscriptionPlansController.app());
 app.use('/api/org-subscriptions', orgSubscriptionsController.app());
 app.use('/api/projects', projectsController.app());
-
 
 const server = http.createServer(app);
 const io = new Server(server, {
@@ -95,12 +129,39 @@ const io = new Server(server, {
   }
 });
 
+// Dynamic Reverse Proxy for WebSockets/Socket.io
+server.on('upgrade', async (req, socket, head) => {
+  const projectId = getProjectIdFromHost(req.headers.host);
+  if (projectId) {
+    console.log(`[Proxy WS] Incoming WebSocket upgrade request. Host: "${req.headers.host}", Project ID: "${projectId}", Path: "${req.url}"`);
+    try {
+      const hostPort = await fuxaDockerService.getContainerPort(projectId);
+      if (hostPort) {
+        const target = `http://127.0.0.1:${hostPort}`;
+        console.log(`[Proxy WS] Routing upgrade to container target: "${target}"`);
+        proxy.ws(req, socket, head, { target }, (err) => {
+          console.error(`[Proxy WS] [ERROR] Failed to proxy WebSocket for project ${projectId} (Port: ${hostPort}):`, err.message);
+          socket.destroy();
+        });
+        return;
+      } else {
+        console.warn(`[Proxy WS] [WARNING] Container port not found for project ID: "${projectId}". Rejecting upgrade.`);
+        socket.destroy();
+        return;
+      }
+    } catch (error) {
+      console.error(`[Proxy WS] [CRITICAL ERROR] Exception while resolving container port for project ${projectId}:`, error);
+      socket.destroy();
+      return;
+    }
+  }
+});
+
 // Serve static frontend files
 const clientPath = process.env.CLIENT_PATH || path.join(__dirname, '../client/dist/client');
 if (fs.existsSync(clientPath)) {
   app.use(express.static(clientPath));
 
-  // For all other routes, send the index.html file to support Angular routing
   app.get('*', (req, res) => {
     res.sendFile(path.join(clientPath, 'index.html'));
   });

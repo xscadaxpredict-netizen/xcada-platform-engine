@@ -11,7 +11,7 @@ const rbacManager = require('../rbac/rbac.service');
 const prisma = rbacManager.prismaService;
 const orgSubsService = require('../orgSubscriptions/orgSubscriptions.service');
 
-const RUNTIME_DATA_ROOT = path.join(process.cwd(), 'runtime-data');
+const RUNTIME_DATA_ROOT = path.resolve(__dirname, '../../../../runtime-data');
 
 class ProjectsService {
     /**
@@ -112,15 +112,16 @@ class ProjectsService {
 
             // 4. Provision Runtime DBs
             const projectDir = path.join(RUNTIME_DATA_ROOT, `org-${targetOrgId}`, `project-${project.id}`);
-            if (!fs.existsSync(projectDir)) {
-                fs.mkdirSync(projectDir, { recursive: true });
+            const dbDir = path.join(projectDir, 'db');
+            if (!fs.existsSync(dbDir)) {
+                fs.mkdirSync(dbDir, { recursive: true });
             }
 
             const dbTypes = ['project', 'alarms', 'users', 'notifications'];
             const mappings = [];
 
             for (const type of dbTypes) {
-                const dbPath = path.join(projectDir, `${type}.db`);
+                const dbPath = path.join(dbDir, `${type}.db`);
                 // Create empty files (or we could copy a template in the future)
                 fs.writeFileSync(dbPath, '');
                 createdFiles.push(dbPath);
@@ -190,6 +191,22 @@ class ProjectsService {
             });
             return userProjects.map(pu => pu.project);
         }
+        if (actor.orgType === 'provider') {
+            return await prisma.project.findMany({
+                include: { databases: true }
+            });
+        }
+        if (actor.orgType === 'broker') {
+            return await prisma.project.findMany({
+                where: {
+                    OR: [
+                        { orgId: actor.orgId },
+                        { organization: { parentOrgId: actor.orgId } }
+                    ]
+                },
+                include: { databases: true }
+            });
+        }
         return await prisma.project.findMany({
             where: { orgId: actor.orgId },
             include: { databases: true }
@@ -211,11 +228,22 @@ class ProjectsService {
             throw error;
         }
 
-        // Enforce org boundary for everyone
-        if (project.orgId !== actor.orgId) {
-            const error = new Error('Access denied to this project.');
-            error.statusCode = 403;
-            throw error;
+        // Enforce org boundary based on role
+        if (actor.orgType !== 'provider' && project.orgId !== actor.orgId) {
+            if (actor.orgType === 'broker') {
+                const targetOrg = await prisma.organization.findUnique({
+                    where: { id: project.orgId }
+                });
+                if (!targetOrg || targetOrg.parentOrgId !== actor.orgId) {
+                    const error = new Error('Access denied to this project.');
+                    error.statusCode = 403;
+                    throw error;
+                }
+            } else {
+                const error = new Error('Access denied to this project.');
+                error.statusCode = 403;
+                throw error;
+            }
         }
 
         if (actor.userType === 'project') {
@@ -275,8 +303,8 @@ class ProjectsService {
         const project = await this.getProjectById(id, actor);
         const { name, maxTags, maxDevices, maxViews } = data;
 
-        // If limits are being updated, check against org limits
-        if (maxTags !== undefined || maxDevices !== undefined || maxViews !== undefined) {
+        // If limits are being updated, check against org limits (exempt providers)
+        if (actor.orgType !== 'provider' && (maxTags !== undefined || maxDevices !== undefined || maxViews !== undefined)) {
             const sub = await orgSubsService.getSubscriptionForOrg(project.orgId);
             if (!sub) {
                 const error = new Error('No active subscription found for your organization.');
