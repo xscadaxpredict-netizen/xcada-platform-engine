@@ -123,6 +123,7 @@ app.use('/api/projects', projectsController.app());
 
 const server = http.createServer(app);
 const io = new Server(server, {
+  path: '/platform-socket.io/',
   cors: {
     origin: "*",
     methods: ["GET", "POST"]
