@@ -214,11 +214,11 @@ module.exports = {
                 const isIp = /^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$/.test(hostName);
                 
                 if (hostName === 'localhost' || hostName === '127.0.0.1') {
-                    resolvedUrl = `${req.protocol}://project-${project.id}.localhost${hostPort}`;
+                    resolvedUrl = `${req.protocol}://p-${project.id}.localhost${hostPort}`;
                 } else if (isIp) {
-                    resolvedUrl = `${req.protocol}://project-${project.id}.${hostName}.nip.io${hostPort}`;
+                    resolvedUrl = `${req.protocol}://p-${project.id}.${hostName}.nip.io${hostPort}`;
                 } else {
-                    resolvedUrl = `${req.protocol}://project-${project.id}.${hostName}${hostPort}`;
+                    resolvedUrl = `${req.protocol}://p-${project.id}.${hostName}${hostPort}`;
                 }
                 
                 runtime.logger.info(`[Launch] Dynamic URL generated for project ${project.id}: "${resolvedUrl}"`);

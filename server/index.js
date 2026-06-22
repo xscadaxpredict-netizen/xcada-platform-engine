@@ -19,7 +19,7 @@ const fuxaDockerService = require('./src/core/fuxa/fuxaDocker.service');
 function getProjectIdFromHost(host) {
   if (!host) return null;
   const cleanHost = host.split(':')[0];
-  const match = cleanHost.match(/^project-([a-zA-Z0-9_-]+)\./i);
+  const match = cleanHost.match(/^p-([a-zA-Z0-9_-]+)\./i);
   return match ? match[1] : null;
 }
 

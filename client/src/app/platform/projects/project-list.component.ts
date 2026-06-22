@@ -228,7 +228,26 @@ export class ProjectListComponent implements OnInit, OnDestroy {
     }
 
     onOpenProject(project: any) {
-        this.toastr.info(`Launching project ${project.name}...`);
+        this.toastr.info(`Preparing and Launching project ${project.name}...`);
+        
+        // Open the tab immediately to avoid browser popup blockers
+        const loadingTab = window.open('about:blank', '_blank');
+        if (loadingTab) {
+            loadingTab.document.write(`
+                <html>
+                    <head><title>Opening ${project.name}...</title></head>
+                    <body style="display:flex; justify-content:center; align-items:center; height:100vh; background-color:#1e1e1e; color:white; font-family:sans-serif; margin:0;">
+                        <div style="text-align:center;">
+                            <h2 style="margin-bottom: 20px;">Starting ${project.name}...</h2>
+                            <div style="width: 40px; height: 40px; border: 4px solid rgba(255,255,255,0.3); border-radius: 50%; border-top-color: #fff; animation: spin 1s ease-in-out infinite; margin: 0 auto;"></div>
+                            <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+                            <p style="margin-top: 20px; color: #aaa;">Please wait while the environment is being prepared...</p>
+                        </div>
+                    </body>
+                </html>
+            `);
+        }
+
         this.projectService.launch(project.id).subscribe({
             next: (res: any) => {
                 let url = res.url || `${window.location.protocol}//${window.location.hostname}:${res.port}`;
@@ -241,9 +260,23 @@ export class ProjectListComponent implements OnInit, OnDestroy {
                         console.error('Failed to encode SSO token:', e);
                     }
                 }
-                window.open(url, '_blank');
+                
+                // Add artificial 3 second delay to simulate building
+                setTimeout(() => {
+                    if (loadingTab) {
+                        loadingTab.location.href = url;
+                    } else {
+                        // Fallback if popup was somehow blocked or lost
+                        window.open(url, '_blank');
+                    }
+                }, 3000);
             },
-            error: (err) => this.toastr.error('Failed to open project: ' + (err.error?.message || err.message))
+            error: (err) => {
+                this.toastr.error('Failed to open project: ' + (err.error?.message || err.message));
+                if (loadingTab) {
+                    loadingTab.close();
+                }
+            }
         });
     }
 }

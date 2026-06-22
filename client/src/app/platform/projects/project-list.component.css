@@ -365,12 +365,15 @@ table {
     display: flex !important;
     align-items: center;
     justify-content: center;
+    color: var(--fuxa-text-secondary, #545b64) !important;
+    opacity: 1 !important;
 }
 
 .admin-menu-btn mat-icon {
     font-size: 20px;
     width: 20px;
     height: 20px;
+    color: inherit;
 }
 
 .open-btn[disabled] {
