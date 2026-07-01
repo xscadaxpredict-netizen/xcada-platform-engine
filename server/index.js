@@ -124,6 +124,7 @@ app.use('/api/projects', projectsController.app());
 const server = http.createServer(app);
 const io = new Server(server, {
   path: '/platform-socket.io/',
+  destroyUpgrade: false, // Allow non-socket.io WebSocket upgrades (e.g. Node-RED /nodered/comms) to pass through
   cors: {
     origin: "*",
     methods: ["GET", "POST"]
