@@ -122,22 +122,14 @@ app.use('/api/org-subscriptions', orgSubscriptionsController.app());
 app.use('/api/projects', projectsController.app());
 
 const server = http.createServer(app);
-const io = new Server(server, {
-  path: '/platform-socket.io/',
-  destroyUpgrade: false, // Allow non-socket.io WebSocket upgrades (e.g. Node-RED /nodered/comms) to pass through
-  cors: {
-    origin: "*",
-    methods: ["GET", "POST"]
-  }
-});
 
-// Dynamic Reverse Proxy for WebSockets/Socket.io
-server.on('upgrade', async (req, socket, head) => {
+// Dynamic Reverse Proxy for WebSockets — MUST be registered BEFORE socket.io
+// so engine.io saves this handler and calls it for non-socket.io upgrade paths.
+server.on('upgrade', (req, socket, head) => {
   const projectId = getProjectIdFromHost(req.headers.host);
   if (projectId) {
     console.log(`[Proxy WS] Incoming WebSocket upgrade request. Host: "${req.headers.host}", Project ID: "${projectId}", Path: "${req.url}"`);
-    try {
-      const hostPort = await fuxaDockerService.getContainerPort(projectId);
+    fuxaDockerService.getContainerPort(projectId).then(hostPort => {
       if (hostPort) {
         const target = `http://127.0.0.1:${hostPort}`;
         console.log(`[Proxy WS] Routing upgrade to container target: "${target}"`);
@@ -145,17 +137,24 @@ server.on('upgrade', async (req, socket, head) => {
           console.error(`[Proxy WS] [ERROR] Failed to proxy WebSocket for project ${projectId} (Port: ${hostPort}):`, err.message);
           socket.destroy();
         });
-        return;
       } else {
         console.warn(`[Proxy WS] [WARNING] Container port not found for project ID: "${projectId}". Rejecting upgrade.`);
         socket.destroy();
-        return;
       }
-    } catch (error) {
+    }).catch(error => {
       console.error(`[Proxy WS] [CRITICAL ERROR] Exception while resolving container port for project ${projectId}:`, error);
       socket.destroy();
-      return;
-    }
+    });
+  }
+});
+
+// Socket.io — attached AFTER the upgrade handler so engine.io preserves it
+const io = new Server(server, {
+  path: '/platform-socket.io/',
+  destroyUpgrade: false, // Allow non-socket.io WebSocket upgrades (e.g. Node-RED /nodered/comms) to pass through
+  cors: {
+    origin: "*",
+    methods: ["GET", "POST"]
   }
 });
 
