@@ -128,6 +128,9 @@
                 <button class="action-btn stop-btn" mat-button (click)="onStopProject(project)" [disabled]="project.runningStatus === 'stopped' || project.runningStatus === 'loading'">
                     <mat-icon>stop</mat-icon> Stop
                 </button>
+                <button class="action-btn update-btn" mat-button (click)="onUpdateProject(project)" *ngIf="!isProjectUser" [disabled]="project.runningStatus === 'loading' || !project.isOutdated" [matTooltip]="project.isOutdated ? 'update to access new features' : 'Up to date'">
+                    <mat-icon>system_update_alt</mat-icon> Update
+                </button>
                 <span class="flex-spacer"></span>
                 <button class="open-btn" mat-flat-button (click)="onOpenProject(project)" [disabled]="project.runningStatus !== 'running'">
                     Open

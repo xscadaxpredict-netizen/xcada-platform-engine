@@ -55,4 +55,8 @@ export class ProjectService {
     getStatus(id: string): Observable<any> {
         return this.http.get<any>(`${this.apiUrl}/${id}/status`);
     }
+
+    updateContainer(id: string): Observable<any> {
+        return this.http.post<any>(`${this.apiUrl}/${id}/update-container`, {});
+    }
 }

@@ -98,9 +98,11 @@ export class ProjectListComponent implements OnInit, OnDestroy {
                     this.projectService.getStatus(p.id).subscribe({
                         next: (res: any) => {
                             p.runningStatus = res.running ? 'running' : 'stopped';
+                            p.isOutdated = res.isOutdated || false;
                         },
                         error: () => {
                             p.runningStatus = 'stopped';
+                            p.isOutdated = false;
                         }
                     });
                 });
@@ -277,6 +279,17 @@ export class ProjectListComponent implements OnInit, OnDestroy {
                     loadingTab.close();
                 }
             }
+        });
+    }
+
+    onUpdateProject(project: any) {
+        this.toastr.info(`Updating project ${project.name} to latest image...`);
+        this.projectService.updateContainer(project.id).subscribe({
+            next: () => {
+                this.toastr.success(`Project updated successfully`);
+                this.loadData();
+            },
+            error: (err) => this.toastr.error('Failed to update project: ' + (err.error?.message || err.message))
         });
     }
 }

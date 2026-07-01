@@ -246,6 +246,27 @@ module.exports = {
             }
         });
 
+        /**
+         * POST /api/projects/:id/update-container
+         * Update project docker container to the latest image
+         */
+        app.post('/:id/update-container', secureFnc, async (req, res) => {
+            try {
+                const actor = await resolveUserContext(req);
+                const project = await projectsService.getProjectById(req.params.id, actor);
+                const limits = { memoryMB: 512, maxTags: project.maxTags, maxDevices: project.maxDevices, maxViews: project.maxViews }; 
+                
+                await fuxaLimitService.updateLimits(project.orgId, project.id, limits);
+
+                const result = await fuxaLifecycleService.updateProject(project.orgId, project.id, limits);
+                
+                res.json({ success: true, status: 'updated', port: result.port });
+            } catch (err) {
+                runtime.logger.error(`POST /api/projects/${req.params.id}/update-container error: ${err.message}`);
+                res.status(err.statusCode || 400).json({ error: 'update_container_error', message: err.message });
+            }
+        });
+
         return app;
     }
 };

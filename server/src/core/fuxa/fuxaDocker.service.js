@@ -40,7 +40,7 @@ function ensureProjectRuntimeDirs(orgId, projectId) {
 
 class FuxaDockerService {
 
-    async createAndStartContainer(orgId, projectId, limits = {}) {
+    async createAndStartContainer(orgId, projectId, limits = {}, overrideImageName = null) {
         const containerName = `fuxa-project-${projectId}`;
 
         const runtimeDirs = ensureProjectRuntimeDirs(orgId, projectId);
@@ -48,14 +48,12 @@ class FuxaDockerService {
 
         // Resource limits
         const maxMemoryBytes = (limits.memoryMB || 512) * 1024 * 1024;
-
+        const imageName = overrideImageName || process.env.FUXA_IMAGE_NAME || 'xcada:image';
 
         const containerConfig = {
-            Image: 'custom-fuxa:latest',
+            Image: imageName,
 
             name: containerName,
-
-
 
             ExposedPorts: {
                 '1881/tcp': {}
@@ -92,6 +90,24 @@ class FuxaDockerService {
         };
 
         try {
+
+            // Ensure image is available locally, pull if not
+            const images = await docker.listImages();
+            const hasImage = images.some(img => img.RepoTags && img.RepoTags.includes(imageName));
+            if (!hasImage) {
+                console.log(`[FuxaDocker] Image ${imageName} not found locally. Attempting to pull...`);
+                await new Promise((resolve, reject) => {
+                    docker.pull(imageName, (err, stream) => {
+                        if (err) return reject(err);
+                        docker.modem.followProgress(stream, onFinished, onProgress);
+                        function onFinished(err, output) {
+                            if (err) return reject(err);
+                            resolve(output);
+                        }
+                        function onProgress(event) {}
+                    });
+                });
+            }
 
             // Check if container already exists
             const existing = await docker
@@ -150,6 +166,44 @@ class FuxaDockerService {
         }
     }
 
+    async recreateContainer(orgId, projectId, limits = {}) {
+        const containerName = `fuxa-project-${projectId}`;
+
+        try {
+            // Check if container already exists
+            const existing = await docker
+                .getContainer(containerName)
+                .inspect()
+                .catch(() => null);
+
+            let existingImageName = null;
+            if (existing) {
+                existingImageName = existing.Config.Image;
+                const container = docker.getContainer(containerName);
+
+                if (existing.State.Running) {
+                    console.log(`[FuxaDocker] Stopping outdated container for project ${projectId}...`);
+                    await container.stop();
+                }
+
+                console.log(`[FuxaDocker] Removing outdated container for project ${projectId}...`);
+                await container.remove();
+            }
+
+            console.log(`[FuxaDocker] Recreating container for project ${projectId} with newest image...`);
+
+            // Recreate using existing function, it will mount the same volumes
+            return await this.createAndStartContainer(orgId, projectId, limits, existingImageName);
+
+        } catch (error) {
+            console.error(
+                `Error recreating FUXA container for project ${projectId}:`,
+                error
+            );
+            throw error;
+        }
+    }
+
     async getContainerStatus(projectId) {
 
         const containerName = `fuxa-project-${projectId}`;
@@ -159,12 +213,32 @@ class FuxaDockerService {
             const container = docker.getContainer(containerName);
 
             const info = await container.inspect();
+            
+            let isOutdated = false;
+            try {
+                // Dynamically read the image name/tag this container was originally started with
+                // e.g. "custom-fuxa:latest" or "nishanthxcada:latest"
+                const imageName = info.Config.Image;
+                
+                if (imageName) {
+                    const latestImage = docker.getImage(imageName);
+                    const imageInfo = await latestImage.inspect();
+                    // info.Image is the actual SHA hash the container is currently running.
+                    // If the tag now points to a new SHA, it's outdated.
+                    if (imageInfo && imageInfo.Id !== info.Image) {
+                        isOutdated = true;
+                    }
+                }
+            } catch (err) {
+                // Ignore if image not found
+            }
 
             return {
                 status: info.State.Status,
                 running: info.State.Running,
                 error: info.State.Error,
-                startedAt: info.State.StartedAt
+                startedAt: info.State.StartedAt,
+                isOutdated: isOutdated
             };
 
         } catch (error) {

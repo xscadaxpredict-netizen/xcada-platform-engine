@@ -59,6 +59,18 @@ class FuxaLifecycleService {
     async getStatus(projectId) {
         return await fuxaDockerService.getContainerStatus(projectId);
     }
+
+    async updateProject(orgId, projectId, limits) {
+        const result = await fuxaDockerService.recreateContainer(orgId, projectId, limits);
+        if (result && result.port) {
+            try {
+                await waitForPort(parseInt(result.port, 10));
+            } catch (error) {
+                console.warn(`[FuxaLifecycle] Warning: waitForPort timed out for project ${projectId} on port ${result.port}:`, error.message);
+            }
+        }
+        return result;
+    }
 }
 
 module.exports = new FuxaLifecycleService();
