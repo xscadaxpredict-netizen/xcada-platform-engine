@@ -9,6 +9,7 @@ import { AppComponent } from './app.component';
 import { PlatformModule } from './platform/platform.module';
 import { LoginComponent } from './login/login.component';
 import { AuthInterceptor } from './_helpers/auth.interceptor';
+import { ErrorInterceptor } from './_helpers/error.interceptor';
 import { MatCardModule } from '@angular/material/card';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
@@ -57,7 +58,8 @@ export function HttpLoaderFactory(http: HttpClient) {
   providers: [
     AuthService,
     PlatformService,
-    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }
+    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
+    { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true }
   ],
   bootstrap: [AppComponent]
 })

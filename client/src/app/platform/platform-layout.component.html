@@ -1,5 +1,8 @@
 <div class="platform-container">
     <mat-toolbar class="platform-toolbar">
+        <button mat-icon-button (click)="leftSidenav.toggle()" *ngIf="isMobile" class="menu-btn" style="margin-right: 16px;">
+            <mat-icon>menu</mat-icon>
+        </button>
         <div class="logo-area">
             <span class="logo-text">XCADA</span>
         </div>
@@ -29,7 +32,7 @@
     </mat-toolbar>
 
     <mat-sidenav-container class="platform-sidenav-container">
-        <mat-sidenav mode="side" opened class="platform-sidenav">
+        <mat-sidenav #leftSidenav [mode]="isMobile ? 'over' : 'side'" [opened]="!isMobile" class="platform-sidenav">
             <mat-nav-list>
                 <a mat-list-item routerLink="/platform/dashboard" routerLinkActive="active-link"
                     *ngIf="!isClient && !isProjectUser">
@@ -60,7 +63,7 @@
             </mat-nav-list>
         </mat-sidenav>
 
-        <mat-sidenav mode="side" position="end" [opened]="isBroker || isClient" *ngIf="!isProvider"
+        <mat-sidenav #rightSidenav [mode]="isMobile ? 'over' : 'side'" position="end" [opened]="(!isMobile) && (isBroker || isClient)" *ngIf="!isProvider"
             class="capacity-sidenav">
             <div class="capacity-widget" *ngIf="brokerCapacity">
                 <h3>My Resources</h3>
@@ -115,7 +118,7 @@
         </mat-sidenav>
 
         <mat-sidenav-content class="platform-content">
-            <div class="content-wrapper">
+            <div class="content-wrapper" [style.padding]="isMobile ? '16px' : '24px'">
                 <router-outlet></router-outlet>
             </div>
         </mat-sidenav-content>

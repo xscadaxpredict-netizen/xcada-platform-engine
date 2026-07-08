@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { AuthService } from '../_services/auth.service';
 import { PlatformService } from '../_services/platform.service';
 import { Subscription } from 'rxjs';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 
 @Component({
   selector: 'app-platform-layout',
@@ -15,12 +16,15 @@ export class PlatformLayoutComponent implements OnInit, OnDestroy {
   isClient = false;
   isProjectUser = false;
   brokerCapacity: any = null;
+  isMobile = false;
   private capSub: Subscription;
+  private breakpointSub: Subscription;
 
   constructor(
     private authService: AuthService,
     private router: Router,
-    private platformService: PlatformService
+    private platformService: PlatformService,
+    private breakpointObserver: BreakpointObserver
   ) { }
 
   ngOnInit() {
@@ -36,11 +40,21 @@ export class PlatformLayoutComponent implements OnInit, OnDestroy {
         this.loadCapacity();
       });
     }
+
+    this.breakpointSub = this.breakpointObserver.observe([
+      Breakpoints.Handset,
+      Breakpoints.TabletPortrait
+    ]).subscribe(result => {
+      this.isMobile = result.matches;
+    });
   }
 
   ngOnDestroy() {
     if (this.capSub) {
       this.capSub.unsubscribe();
+    }
+    if (this.breakpointSub) {
+      this.breakpointSub.unsubscribe();
     }
   }
 

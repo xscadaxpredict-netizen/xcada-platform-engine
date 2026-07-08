@@ -102,78 +102,83 @@ import { ToastrService } from 'ngx-toastr';
       display: flex;
       width: 100%;
       height: 100%;
-      background-color: #050a14;
+      background-color: var(--fuxa-bg);
     }
 
-    /* --- Left Panel (70%) --- */
+    /* --- Left Panel: Hero Section --- */
     .features-panel {
-      flex: 7;
+      flex: 6;
       position: relative;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 5rem;
-      color: white;
+      padding: 6rem;
+      color: #ffffff;
       overflow: hidden;
-      background: linear-gradient(135deg, #0b1120 0%, #050a14 100%);
+      background: radial-gradient(circle at 0% 0%, #2c3e50 0%, #1a252f 100%);
     }
 
-    /* Animated Abstract Background */
+    .features-panel::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('data:image/svg+xml;utf8,<svg width="40" height="40" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.05)"/></svg>');
+      z-index: 0;
+    }
+
     .features-background {
       position: absolute;
       top: -50%; left: -50%; right: -50%; bottom: -50%;
       background: 
-        radial-gradient(circle at 50% 50%, rgba(26, 115, 232, 0.15) 0%, transparent 40%),
-        radial-gradient(circle at 80% 20%, rgba(108, 28, 204, 0.1) 0%, transparent 30%);
-      animation: rotateBg 30s linear infinite;
+        radial-gradient(circle at 30% 30%, rgba(236, 114, 17, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(0, 115, 187, 0.15) 0%, transparent 50%);
+      animation: pulseBg 15s ease-in-out infinite alternate;
       z-index: 1;
     }
 
-    @keyframes rotateBg {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    @keyframes pulseBg {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.1); opacity: 1; }
     }
 
     .features-content {
       position: relative;
       z-index: 2;
-      max-width: 900px;
+      max-width: 800px;
       margin: 0 auto;
       width: 100%;
     }
 
     .brand {
-      margin-bottom: 2rem;
-      animation: fadeDown 1s ease-out;
+      margin-bottom: 3rem;
+      animation: slideIn 1s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .brand h1 {
-      font-size: 3.5rem;
+      font-size: 4rem;
       font-weight: 800;
       margin: 0;
-      letter-spacing: -1px;
-      color: #ffffff;
-      text-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
-    }
-
-    .accent {
-      color: #3b82f6;
-      background: -webkit-linear-gradient(45deg, #3b82f6, #8b5cf6);
+      letter-spacing: -1.5px;
+      background: linear-gradient(135deg, #ffffff 0%, #b0bec5 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.3);
     }
 
     .brand p {
       font-size: 1.25rem;
-      color: #94a3b8;
-      font-weight: 500;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 400;
+      letter-spacing: 1px;
+      text-transform: uppercase;
       margin-top: 0.5rem;
     }
 
-    /* Carousel */
+    /* Premium Carousel */
     .carousel-container {
       position: relative;
       height: 480px;
+      perspective: 1000px;
     }
 
     .carousel-slide {
@@ -181,28 +186,25 @@ import { ToastrService } from 'ngx-toastr';
       top: 0; left: 0;
       width: 100%;
       opacity: 0;
-      transform: translateX(30px);
-      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: rotateY(10deg) translateX(30px) scale(0.95);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
       visibility: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
     }
 
     .carousel-slide.active {
       opacity: 1;
-      transform: translateX(0);
+      transform: rotateY(0deg) translateX(0) scale(1);
       visibility: visible;
     }
 
     .slide-image-wrapper {
       width: 100%;
-      height: 320px;
-      border-radius: 12px;
+      height: 340px;
+      border-radius: 16px;
       overflow: hidden;
       margin-bottom: 2rem;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-      border: 1px solid rgba(255,255,255,0.05);
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.1);
       position: relative;
     }
 
@@ -210,7 +212,7 @@ import { ToastrService } from 'ngx-toastr';
       content: '';
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
-      background: linear-gradient(to top, rgba(5,10,20,0.8) 0%, transparent 40%);
+      background: linear-gradient(to top, rgba(26, 37, 47, 0.9) 0%, transparent 50%);
       pointer-events: none;
     }
 
@@ -218,25 +220,25 @@ import { ToastrService } from 'ngx-toastr';
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 10s linear;
+      transition: transform 10s ease-out;
     }
 
     .carousel-slide.active .slide-image {
-      transform: scale(1.05);
+      transform: scale(1.08);
     }
 
     .slide-text h2 {
-      font-size: 2.2rem;
+      font-size: 2rem;
       font-weight: 700;
       margin: 0 0 0.5rem 0;
-      color: #f8fafc;
+      color: #ffffff;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
     }
 
     .slide-text p {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       line-height: 1.6;
-      color: #94a3b8;
-      max-width: 700px;
+      color: rgba(255, 255, 255, 0.8);
       margin: 0;
     }
 
@@ -248,71 +250,70 @@ import { ToastrService } from 'ngx-toastr';
     }
 
     .indicator {
-      width: 40px;
-      height: 4px;
+      width: 12px;
+      height: 12px;
       background: rgba(255, 255, 255, 0.2);
-      border-radius: 2px;
+      border-radius: 50%;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .indicator.active {
-      background: #3b82f6;
-      width: 64px;
-      box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+      background: var(--fuxa-primary);
+      width: 32px;
+      border-radius: 6px;
+      box-shadow: 0 0 15px rgba(236, 114, 17, 0.6);
     }
 
-    /* --- Right Panel (30%) --- */
+    /* --- Right Panel (Login Form) --- */
     .login-panel {
-      flex: 3;
-      min-width: 400px;
-      background: #0f172a;
+      flex: 4;
+      background: #ffffff;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       padding: 3rem;
       position: relative;
-      border-left: 1px solid rgba(255, 255, 255, 0.05);
-      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+      box-shadow: -20px 0 40px rgba(0, 0, 0, 0.1);
+      z-index: 10;
     }
 
     .login-wrapper {
       width: 100%;
-      max-width: 380px;
-      animation: fadeUp 1s ease-out;
+      max-width: 420px;
+      animation: slideInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .login-header {
       margin-bottom: 2.5rem;
-      text-align: left;
+      text-align: center;
     }
 
     .login-header h2 {
-      color: #f8fafc;
-      font-size: 2rem;
-      font-weight: 700;
+      color: var(--fuxa-text);
+      font-size: 2.2rem;
+      font-weight: 800;
       margin: 0 0 0.5rem 0;
+      letter-spacing: -0.5px;
     }
 
     .login-header p {
-      color: #64748b;
+      color: var(--fuxa-text-secondary);
       margin: 0;
-      font-size: 1rem;
+      font-size: 1.05rem;
     }
 
     .glass-login-card {
-      background: rgba(30, 41, 59, 0.7) !important;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+      background: #ffffff !important;
+      border: 1px solid rgba(0,0,0,0.05) !important;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08) !important;
       border-radius: 16px !important;
-      padding: 2rem 1.5rem !important;
+      padding: 2.5rem 2rem !important;
     }
 
     .form-group {
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
     }
 
     .full-width {
@@ -321,16 +322,17 @@ import { ToastrService } from 'ngx-toastr';
 
     /* Material Overrides */
     ::ng-deep .custom-input .mat-form-field-flex {
-      background-color: rgba(15, 23, 42, 0.6) !important;
+      background-color: #f8fafc !important;
       border-radius: 8px !important;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      transition: all 0.2s ease;
+      border: 1px solid #e2e8f0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 0 16px !important;
     }
 
     ::ng-deep .custom-input.mat-focused .mat-form-field-flex {
-      border-color: #3b82f6 !important;
-      background-color: rgba(15, 23, 42, 0.8) !important;
-      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+      border-color: var(--fuxa-primary) !important;
+      background-color: #ffffff !important;
+      box-shadow: 0 0 0 4px rgba(236, 114, 17, 0.1);
     }
 
     ::ng-deep .custom-input .mat-form-field-underline {
@@ -338,37 +340,52 @@ import { ToastrService } from 'ngx-toastr';
     }
 
     ::ng-deep .custom-input .mat-form-field-label {
-      color: #64748b !important;
+      color: #94a3b8 !important;
+      font-weight: 500;
     }
 
     ::ng-deep .custom-input input.mat-input-element {
-      color: #f8fafc !important;
+      color: var(--fuxa-text) !important;
+      font-weight: 600;
+      font-size: 1rem;
     }
 
     ::ng-deep .custom-input mat-icon {
-      color: #64748b;
+      color: #94a3b8;
+      transition: color 0.3s ease;
+    }
+
+    ::ng-deep .custom-input.mat-focused mat-icon {
+      color: var(--fuxa-primary);
     }
 
     .glow-btn {
-      background: linear-gradient(to right, #2563eb, #4f46e5) !important;
+      background: var(--fuxa-primary) !important;
       color: white !important;
-      height: 48px;
+      height: 52px;
       border-radius: 8px !important;
-      font-size: 1.05rem !important;
-      font-weight: 600 !important;
+      font-size: 1.1rem !important;
+      font-weight: 700 !important;
       letter-spacing: 0.5px;
       margin-top: 1rem;
-      transition: all 0.3s ease !important;
-      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4) !important;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      box-shadow: 0 10px 20px rgba(236, 114, 17, 0.3) !important;
+      border: none !important;
     }
 
     .glow-btn:hover:not([disabled]) {
       transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.6) !important;
+      box-shadow: 0 15px 25px rgba(236, 114, 17, 0.4) !important;
+      background: var(--fuxa-primary-hover) !important;
+    }
+
+    .glow-btn:active:not([disabled]) {
+      transform: translateY(0);
+      box-shadow: 0 5px 10px rgba(236, 114, 17, 0.3) !important;
     }
 
     .glow-btn[disabled] {
-      background: #334155 !important;
+      background: #e2e8f0 !important;
       color: #94a3b8 !important;
       box-shadow: none !important;
     }
@@ -383,10 +400,10 @@ import { ToastrService } from 'ngx-toastr';
     }
 
     .footer {
-      margin-top: 2.5rem;
+      margin-top: 3rem;
       text-align: center;
-      color: #475569;
-      font-size: 0.85rem;
+      color: #94a3b8;
+      font-size: 0.9rem;
     }
 
     .footer p {
@@ -394,23 +411,24 @@ import { ToastrService } from 'ngx-toastr';
     }
 
     .footer-links a {
-      color: #64748b;
+      color: var(--fuxa-text-secondary);
       text-decoration: none;
+      font-weight: 600;
       transition: color 0.2s;
     }
 
     .footer-links a:hover {
-      color: #94a3b8;
+      color: var(--fuxa-primary);
     }
 
     /* Animations */
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-20px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
+    @keyframes slideInUp {
+      from { opacity: 0; transform: translateY(30px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -420,18 +438,17 @@ import { ToastrService } from 'ngx-toastr';
         flex-direction: column;
       }
       .features-panel {
-        flex: 1;
-        padding: 3rem;
-      }
-      .carousel-container {
-        height: 400px;
+        display: none;
       }
       .login-panel {
-        flex: none;
+        flex: 1;
         width: 100%;
-        padding: 3rem 1.5rem;
-        border-left: none;
-        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 2rem 1.5rem;
+        box-shadow: none;
+        justify-content: center;
+      }
+      .login-wrapper {
+        max-width: 100%;
       }
     }
   `]
@@ -447,24 +464,19 @@ export class LoginComponent implements OnInit, OnDestroy {
   slideInterval: any;
   slides = [
     {
-      image: 'assets/images/design_ui.png',
-      title: 'Build the Process',
-      description: 'The upcoming Web App Builder will allow you to design, deploy, and scale enterprise applications visually with XCADA.'
+      image: 'assets/images/scada_dashboard.png',
+      title: 'Industrial SCADA Automation',
+      description: 'Futuristic telemetry dashboards, high-fidelity real-time factory schematics, and deep observability across your entire operational fleet.'
     },
     {
-      image: 'assets/images/control_ui.png',
-      title: 'Monitoring & Control',
-      description: 'Real-time telemetry, live SCADA integration, and deep observability across your entire operational fleet.'
+      image: 'assets/images/process_control.png',
+      title: 'Process Building & Control',
+      description: 'Sophisticated process control software, complex pipe & tank visualization, and dynamic analytics engineered for enterprise-scale industrial monitoring.'
     },
     {
-      image: 'assets/images/prognostics_ui.png',
-      title: 'Prognostics & Lifing',
-      description: 'Advanced AI-driven predictive maintenance. Predict domain cycles, equipment failures, and optimize operational lifespans.'
-    },
-    {
-      image: 'assets/images/lifing_ui.png',
-      title: 'Performance Optimization',
-      description: 'Unlock unprecedented insights with automated reporting, data aggregation, and extreme-scale analytics.'
+      image: 'assets/images/predictive_maintenance.png',
+      title: 'Predictive Analytics & Lifing',
+      description: 'Advanced data visualizations for predictive maintenance, intelligent equipment lifing charts, and automated fault detection to optimize operational lifespans.'
     }
   ];
 

@@ -237,13 +237,88 @@ export class ProjectListComponent implements OnInit, OnDestroy {
         if (loadingTab) {
             loadingTab.document.write(`
                 <html>
-                    <head><title>Opening ${project.name}...</title></head>
-                    <body style="display:flex; justify-content:center; align-items:center; height:100vh; background-color:#1e1e1e; color:white; font-family:sans-serif; margin:0;">
-                        <div style="text-align:center;">
-                            <h2 style="margin-bottom: 20px;">Starting ${project.name}...</h2>
-                            <div style="width: 40px; height: 40px; border: 4px solid rgba(255,255,255,0.3); border-radius: 50%; border-top-color: #fff; animation: spin 1s ease-in-out infinite; margin: 0 auto;"></div>
-                            <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
-                            <p style="margin-top: 20px; color: #aaa;">Please wait while the environment is being prepared...</p>
+                    <head>
+                        <title>Opening ${project.name} | XCADA Platform Engine</title>
+                        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+                        <style>
+                            body {
+                                margin: 0; padding: 0; display: flex; justify-content: center; align-items: center;
+                                height: 100vh; background: radial-gradient(circle at 50% 50%, #232f3e 0%, #0f172a 100%);
+                                color: #ffffff; font-family: 'Inter', sans-serif; overflow: hidden;
+                            }
+                            .loading-container {
+                                text-align: center; position: relative; z-index: 10;
+                                background: rgba(35, 47, 62, 0.6); padding: 4rem 5rem;
+                                border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);
+                                box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+                                backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+                                animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+                            }
+                            @keyframes slideUp {
+                                from { opacity: 0; transform: translateY(40px); }
+                                to { opacity: 1; transform: translateY(0); }
+                            }
+                            .scada-spinner {
+                                position: relative; width: 120px; height: 120px; margin: 0 auto 2rem auto;
+                            }
+                            .scada-spinner .circle-1 {
+                                position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+                                border: 3px solid rgba(236, 114, 17, 0.2); border-top-color: #ec7211;
+                                border-radius: 50%; animation: spin 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+                            }
+                            .scada-spinner .circle-2 {
+                                position: absolute; top: 15px; left: 15px; right: 15px; bottom: 15px;
+                                border: 3px solid rgba(0, 115, 187, 0.2); border-bottom-color: #0073bb;
+                                border-radius: 50%; animation: spin-reverse 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+                            }
+                            .scada-spinner .core {
+                                position: absolute; top: 35px; left: 35px; right: 35px; bottom: 35px;
+                                background: #ec7211; border-radius: 50%; box-shadow: 0 0 20px #ec7211;
+                                animation: pulse 1s ease-in-out infinite alternate;
+                            }
+                            @keyframes spin { to { transform: rotate(360deg); } }
+                            @keyframes spin-reverse { to { transform: rotate(-360deg); } }
+                            @keyframes pulse { 
+                                0% { transform: scale(0.8); opacity: 0.8; }
+                                100% { transform: scale(1); opacity: 1; box-shadow: 0 0 40px #ec7211; }
+                            }
+                            h2 { font-size: 2.2rem; font-weight: 800; margin: 0 0 10px 0; letter-spacing: -0.5px; }
+                            .accent { color: #ec7211; }
+                            p { font-size: 1.1rem; color: #94a3b8; margin: 0; font-weight: 400; }
+                            .progress-bar {
+                                width: 100%; height: 4px; background: rgba(255,255,255,0.1);
+                                border-radius: 2px; margin-top: 30px; overflow: hidden; position: relative;
+                            }
+                            .progress-bar-fill {
+                                position: absolute; top: 0; left: 0; bottom: 0; width: 50%;
+                                background: linear-gradient(90deg, #ec7211, #0073bb);
+                                animation: progress 2s ease-in-out infinite;
+                            }
+                            @keyframes progress { 0% { left: -50%; } 100% { left: 100%; } }
+                            
+                            .grid-bg {
+                                position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+                                background-size: 40px 40px;
+                                background-image: 
+                                    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                                    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+                                z-index: 1;
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="grid-bg"></div>
+                        <div class="loading-container">
+                            <div class="scada-spinner">
+                                <div class="circle-1"></div>
+                                <div class="circle-2"></div>
+                                <div class="core"></div>
+                            </div>
+                            <h2>Initializing <span class="accent">${project.name}</span></h2>
+                            <p>Establishing secure telemetry connection...</p>
+                            <div class="progress-bar">
+                                <div class="progress-bar-fill"></div>
+                            </div>
                         </div>
                     </body>
                 </html>
