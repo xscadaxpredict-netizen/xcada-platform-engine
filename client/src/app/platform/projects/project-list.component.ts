@@ -328,7 +328,13 @@ export class ProjectListComponent implements OnInit, OnDestroy {
         this.projectService.launch(project.id).subscribe({
             next: (res: any) => {
                 let url = res.url || `${window.location.protocol}//${window.location.hostname}:${res.port}`;
-                const userJson = localStorage.getItem('currentUser');
+                let userJson = localStorage.getItem('currentUser');
+                
+                // If backend provided a project-specific token, use it instead of the global token
+                if (res.projectUserJson) {
+                    userJson = JSON.stringify(res.projectUserJson);
+                }
+
                 if (userJson) {
                     try {
                         const ssoParam = encodeURIComponent(btoa(unescape(encodeURIComponent(userJson))));

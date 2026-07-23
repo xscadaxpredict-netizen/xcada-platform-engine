@@ -25,8 +25,21 @@ module.exports = {
          */
         rbacApp.get("/api/groups", secureFnc, async (req, res) => {
             try {
-                const groups = await rbacService.groupsService.getAllGroups();
-                res.json(groups);
+                const groups = await rbacService.prismaService.group.findMany({
+                    include: {
+                        modulePermissions: {
+                            include: { module: true, permission: true }
+                        }
+                    }
+                });
+                
+                const formattedGroups = groups.map(g => ({
+                    id: g.id,
+                    name: g.name,
+                    un: g.un,
+                    permissions: g.modulePermissions.map(mp => (mp.module && mp.permission) ? `${mp.module.name}:${mp.permission.name}` : null).filter(Boolean)
+                }));
+                res.json(formattedGroups);
             } catch (err) {
                 res.status(500).json({ error: "db_error", message: err.message });
             }

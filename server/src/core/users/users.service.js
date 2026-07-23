@@ -90,7 +90,11 @@ function getUsers(query, actor) {
             // Optimization: Fetch direct from Prisma with Where clause
             const users = await rbacManager.prismaService.user.findMany({
                 where: where,
-                include: { groups: { include: { group: true } } },
+                include: { 
+                    groups: { include: { group: true } },
+                    organization: true,
+                    projectUsers: { include: { project: true, group: true } }
+                },
                 orderBy: { createdAt: 'desc' }
             });
 
@@ -101,6 +105,10 @@ function getUsers(query, actor) {
                     return mask | (ug.group.un || 0);
                 }, 0);
 
+                const projectRoles = u.projectUsers ? u.projectUsers.map(pu => {
+                    return `${pu.project?.name}: ${pu.group?.name || 'No Role'}`;
+                }).join(', ') : '';
+
                 return {
                     id: u.id,
                     username: u.username,
@@ -110,6 +118,8 @@ function getUsers(query, actor) {
                     groupIds: u.groups.map(ug => ug.group.id),
                     info: u.info,
                     orgId: u.orgId, // Return orgId for UI
+                    orgName: u.organization?.name || 'No Org',
+                    projectRoles: projectRoles,
                     userType: u.userType
                 };
             });

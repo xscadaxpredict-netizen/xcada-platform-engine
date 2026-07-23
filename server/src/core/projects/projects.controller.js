@@ -11,6 +11,9 @@ const organizationsService = require('../organizations/organizations.service');
 const fuxaLifecycleService = require('../fuxa/fuxaLifecycle.service');
 const fuxaLimitService = require('../fuxa/fuxaLimit.service');
 const usageSyncService = require('../fuxa/usageSync.service');
+const jwtService = require('../auth/jwt.service');
+const { PrismaClient } = require('@prisma/client');
+const prisma = new PrismaClient();
 
 var runtime;
 var secureFnc;
@@ -223,7 +226,67 @@ module.exports = {
                 
                 runtime.logger.info(`[Launch] Dynamic URL generated for project ${project.id}: "${resolvedUrl}"`);
 
-                res.json({success: true, status: 'started', port: result.port, url: resolvedUrl});
+                // Generate project-specific JWT
+                let projectPermissions = [];
+                let projectGroups = [];
+                if (actor.orgType === 'provider' || actor.userType === 'platform') {
+                    // Organization admin or provider gets full access to all projects they can see
+                    projectPermissions = ['xcada:view', 'xcada:operate', 'xcada:design', 'xcada:controls', 'project:manage_users'];
+                    projectGroups = [-1]; // Admin
+                } else {
+                    const pu = await prisma.projectUser.findFirst({
+                        where: { projectId: project.id, userId: actor.userId },
+                        include: {
+                            group: {
+                                include: {
+                                    GroupPermissions: { include: { GroupPermission: true } },
+                                    modulePermissions: { include: { module: true, permission: true } }
+                                }
+                            }
+                        }
+                    });
+                    if (pu) {
+                        if (pu.group) {
+                            projectGroups = [pu.group.un || pu.groupId];
+                        }
+                        if (pu.permissions) {
+                            try {
+                                projectPermissions = JSON.parse(pu.permissions);
+                            } catch(e) {
+                                runtime.logger.error(`Failed to parse custom permissions for user ${actor.userId} in project ${project.id}`);
+                            }
+                        } else if (pu.group) {
+                            const groupModulePermissions = (pu.group.modulePermissions || []).map(mp => (mp.module && mp.permission) ? `${mp.module.name}:${mp.permission.name}` : null).filter(Boolean);
+                            projectPermissions = [...new Set([...groupModulePermissions])];
+                        }
+                    }
+                }
+
+                const fullUser = await prisma.user.findUnique({ where: { id: actor.userId } });
+                const projectToken = jwtService.createToken({
+                    id: actor.userId,
+                    username: fullUser.username,
+                    groups: projectGroups,
+                    permissions: projectPermissions,
+                    orgId: project.orgId,
+                    orgType: actor.orgType,
+                    userType: actor.userType,
+                    hasActiveSubscription: actor.hasActiveSubscription
+                });
+                
+                // Return full projectUserJson for SSO compatibility
+                const projectUserJson = {
+                    token: projectToken,
+                    id: fullUser.id,
+                    username: fullUser.username,
+                    email: fullUser.email,
+                    info: fullUser.info,
+                    groups: projectGroups,
+                    permissions: projectPermissions,
+                    orgType: actor.orgType
+                };
+
+                res.json({success: true, status: 'started', port: result.port, url: resolvedUrl, projectUserJson});
             } catch (err) {
                 runtime.logger.error(`POST /api/projects/${req.params.id}/launch error: ${err.message}`);
                 res.status(err.statusCode || 400).json({ error: 'launch_error', message: err.message });

@@ -34,7 +34,9 @@
             <ng-container matColumnDef="groups">
                 <mat-header-cell *matHeaderCellDef> {{'platform.users.groups' | translate}} </mat-header-cell>
                 <mat-cell *matCellDef="let element">
-                    <span class="group-badge">{{ getGroupNames(element.groupIds) }}</span>
+                    <span class="group-badge" *ngIf="element.userType !== 'project'">{{ getGroupNames(element.groupIds) }}</span>
+                    <span class="group-badge" *ngIf="element.userType === 'project' && element.projectRoles">{{ element.projectRoles }}</span>
+                    <span class="text-gray-400 italic text-xs" *ngIf="element.userType === 'project' && !element.projectRoles">-</span>
                 </mat-cell>
             </ng-container>
 

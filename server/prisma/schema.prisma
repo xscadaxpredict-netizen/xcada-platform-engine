@@ -205,10 +205,11 @@ model ProjectDatabase {
 }
 
 model ProjectUser {
-  id        Int    @id @default(autoincrement())
-  projectId String
-  userId    Int
-  groupId   Int?
+  id          Int     @id @default(autoincrement())
+  projectId   String
+  userId      Int
+  groupId     Int?
+  permissions String? // Stores custom JSON array of permissions for this assignment
 
   project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)

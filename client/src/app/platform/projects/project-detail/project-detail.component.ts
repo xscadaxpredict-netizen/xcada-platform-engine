@@ -18,7 +18,7 @@ export class ProjectDetailComponent implements OnInit {
     isAddingUser = false;
 
     usersDataSource = new MatTableDataSource<any>([]);
-    userColumns = ['name', 'email', 'actions'];
+    userColumns = ['name', 'email', 'role', 'actions'];
 
     userSelectionMode: 'create' | 'existing' = 'create';
     existingProjectUsers: any[] = [];
@@ -42,7 +42,8 @@ export class ProjectDetailComponent implements OnInit {
             username: ['', Validators.required],
             email: ['', [Validators.email]],
             fullName: [''],
-            password: ['', [Validators.required, Validators.minLength(6)]]
+            password: ['', [Validators.required, Validators.minLength(6)]],
+            groupId: ['', Validators.required]
         });
     }
 
@@ -94,6 +95,32 @@ export class ProjectDetailComponent implements OnInit {
         });
     }
 
+    customPermissions: { [key: string]: boolean } = {
+        'xcada:design': true,
+        'xcada:controls': false,
+        'xcada:performance': false,
+        'xcada:lifing': false,
+        'xcada:prognostics': false
+    };
+
+    get isEngineerRoleSelected() {
+        if (this.userSelectionMode === 'create') {
+            return this.getSelectedGroup(this.addUserForm.get('groupId')?.value)?.name?.toLowerCase() === 'engineer';
+        } else {
+            return this.getSelectedGroup(this.selectedExistingGroupId)?.name?.toLowerCase() === 'engineer';
+        }
+    }
+
+    getCustomPermissionsArray() {
+        const perms = [];
+        for (const [key, val] of Object.entries(this.customPermissions)) {
+            if (val) perms.push(key);
+        }
+        if (!perms.includes('xcada:operate')) perms.push('xcada:operate');
+        if (!perms.includes('xcada:view')) perms.push('xcada:view');
+        return perms;
+    }
+
     onAddUser() {
         if (this.userSelectionMode === 'create') {
             if (this.addUserForm.invalid) return;
@@ -105,7 +132,9 @@ export class ProjectDetailComponent implements OnInit {
                 username: formValue.username,
                 email: formValue.email || undefined,
                 fullName: formValue.fullName,
-                password: formValue.password
+                password: formValue.password,
+                groupId: formValue.groupId,
+                permissions: this.isEngineerRoleSelected ? this.getCustomPermissionsArray() : undefined
             }).subscribe({
                 next: () => {
                     this.toastr.success('User created and added successfully');
@@ -127,7 +156,8 @@ export class ProjectDetailComponent implements OnInit {
             this.isAddingUser = true;
             this.projectService.addProjectUser(this.project.id, {
                 userId: this.selectedExistingUserId,
-                groupId: this.selectedExistingGroupId || undefined
+                groupId: this.selectedExistingGroupId || undefined,
+                permissions: this.isEngineerRoleSelected ? this.getCustomPermissionsArray() : undefined
             }).subscribe({
                 next: () => {
                     this.toastr.success('Existing user successfully assigned to project');
@@ -164,6 +194,12 @@ export class ProjectDetailComponent implements OnInit {
                 });
             }
         });
+    }
+
+    getSelectedGroup(groupId: any): any {
+        if (!groupId) return null;
+        const id = typeof groupId === 'string' ? parseInt(groupId, 10) : groupId;
+        return this.availableGroups.find(g => g.id === id);
     }
 
     onClose(): void {

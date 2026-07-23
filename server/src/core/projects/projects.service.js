@@ -276,8 +276,23 @@ class ProjectsService {
 
         // 2. Cleanup Database
         await prisma.projectDatabase.deleteMany({ where: { projectId: id } });
+        
+        // Find users mapped to this project before deleting the mappings
+        const projectUsersToCleanup = await prisma.projectUser.findMany({ where: { projectId: id } });
+        
         await prisma.projectUser.deleteMany({ where: { projectId: id } });
         await prisma.project.delete({ where: { id } });
+
+        // Cleanup orphaned project users
+        for (const pu of projectUsersToCleanup) {
+            const user = await prisma.user.findUnique({ where: { id: pu.userId } });
+            if (user && user.userType === 'project') {
+                const otherMappings = await prisma.projectUser.count({ where: { userId: user.id } });
+                if (otherMappings === 0) {
+                    await prisma.user.delete({ where: { id: user.id } });
+                }
+            }
+        }
 
         // 3. Decrement usage
         const sub = await orgSubsService.getSubscriptionForOrg(project.orgId);
@@ -402,7 +417,7 @@ class ProjectsService {
     async addProjectUser(projectId, data, actor) {
         const project = await this.getProjectById(projectId, actor); // enforce access
 
-        const { userId, email, username, password, fullName, groupId } = data;
+        const { userId, email, username, password, fullName, groupId, permissions } = data;
         let targetUserId = userId;
 
         if (!targetUserId && password && (email || username)) {
@@ -444,15 +459,21 @@ class ProjectsService {
             throw error;
         }
 
+        const customPermissions = permissions && Array.isArray(permissions) ? JSON.stringify(permissions) : null;
+
         return await prisma.projectUser.upsert({
             where: {
                 projectId_userId: { projectId, userId: targetUserId }
             },
-            update: { groupId: groupId || null },
+            update: { 
+                groupId: groupId ? parseInt(groupId, 10) : null,
+                permissions: customPermissions 
+            },
             create: {
                 projectId,
                 userId: targetUserId,
-                groupId: groupId || null
+                groupId: groupId ? parseInt(groupId, 10) : null,
+                permissions: customPermissions
             },
             include: {
                 user: { select: { id: true, username: true, email: true, fullName: true, status: true } },
