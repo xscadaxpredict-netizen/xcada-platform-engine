@@ -210,7 +210,10 @@ module.exports = {
                 usageSyncService.syncProject(project.id).catch(() => {});
                 const hostHeader = req.get('host') || 'localhost';
                 const hostParts = hostHeader.split(':');
-                const hostName = hostParts[0];
+                let hostName = hostParts[0];
+                if (hostName.startsWith('www.')) {
+                    hostName = hostName.substring(4);
+                }
                 const hostPort = hostParts[1] ? `:${hostParts[1]}` : '';
                 
                 let resolvedUrl = '';
