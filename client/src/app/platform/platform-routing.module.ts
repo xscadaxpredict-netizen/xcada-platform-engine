@@ -9,6 +9,7 @@ import { UserListComponent } from './users/user-list.component';
 import { UserDetailComponent } from './users/user-detail/user-detail.component';
 import { AuthGuard } from '../_helpers/auth.guard';
 import { ProjectListComponent } from './projects/project-list.component';
+import { AccessMonitoringComponent } from './access-monitoring/access-monitoring.component';
 
 const routes: Routes = [
     {
@@ -24,7 +25,8 @@ const routes: Routes = [
             { path: 'users', component: UserListComponent },
             { path: 'users/create', component: UserDetailComponent },
             { path: 'users/:username', component: UserDetailComponent },
-            { path: 'projects', component: ProjectListComponent }
+            { path: 'projects', component: ProjectListComponent },
+            { path: 'access-monitoring', component: AccessMonitoringComponent }
         ]
     }
 ];

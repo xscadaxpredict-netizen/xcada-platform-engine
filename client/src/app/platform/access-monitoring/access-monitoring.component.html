@@ -1,0 +1,144 @@
+<div class="access-monitoring-container">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Access & IP Traffic Monitoring</h1>
+      <p class="page-subtitle">Real-time tracking of visitor IP addresses, devices, and domain requests hitting xpredictautomation.com & AWS server</p>
+    </div>
+    <div class="header-actions">
+      <button mat-stroked-button (click)="toggleAutoRefresh()" [color]="autoRefresh ? 'accent' : 'primary'">
+        <mat-icon>{{ autoRefresh ? 'sync' : 'sync_disabled' }}</mat-icon>
+        {{ autoRefresh ? 'Live Auto-Refresh (ON)' : 'Auto-Refresh (OFF)' }}
+      </button>
+      <button mat-stroked-button (click)="loadLogs()">
+        <mat-icon>refresh</mat-icon> Refresh
+      </button>
+      <button mat-raised-button color="warn" (click)="clearLogs()">
+        <mat-icon>delete_sweep</mat-icon> Clear Logs
+      </button>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <div class="stat-icon total"><mat-icon>read_more</mat-icon></div>
+      <div class="stat-details">
+        <span class="stat-value">{{ summary.totalLogs }}</span>
+        <span class="stat-label">Total Requests Captured</span>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <div class="stat-icon ip"><mat-icon>public</mat-icon></div>
+      <div class="stat-details">
+        <span class="stat-value">{{ summary.uniqueIps }}</span>
+        <span class="stat-label">Unique IP Addresses</span>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <div class="stat-icon desktop"><mat-icon>computer</mat-icon></div>
+      <div class="stat-details">
+        <span class="stat-value">{{ summary.desktopCount }}</span>
+        <span class="stat-label">Desktop Devices</span>
+      </div>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <div class="stat-icon mobile"><mat-icon>smartphone</mat-icon></div>
+      <div class="stat-details">
+        <span class="stat-value">{{ summary.mobileCount }}</span>
+        <span class="stat-label">Mobile Devices</span>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- Filter / Search Toolbar -->
+  <mat-card class="filter-card">
+    <div class="filter-controls">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search IP address, Host, Device, or Endpoint...</mat-label>
+        <input matInput [(ngModel)]="searchQuery" (keyup.enter)="onSearch()" placeholder="e.g. 13.207.96.208, xpredictautomation.com, Chrome">
+        <button mat-icon-button matSuffix (click)="onSearch()">
+          <mat-icon>search</mat-icon>
+        </button>
+      </mat-form-field>
+    </div>
+  </mat-card>
+
+  <!-- Access Logs Table -->
+  <mat-card class="table-card">
+    <mat-progress-bar mode="indeterminate" *ngIf="isLoading"></mat-progress-bar>
+    <div class="table-responsive">
+      <table mat-table [dataSource]="logs" class="mat-elevation-z0 logs-table">
+
+        <!-- Timestamp Column -->
+        <ng-container matColumnDef="timestamp">
+          <th mat-header-cell *matHeaderCellDef> Time </th>
+          <td mat-cell *matCellDef="let element" class="time-cell">
+            {{ element.timestamp | date:'medium' }}
+          </td>
+        </ng-container>
+
+        <!-- IP Address Column -->
+        <ng-container matColumnDef="ip">
+          <th mat-header-cell *matHeaderCellDef> IP Address </th>
+          <td mat-cell *matCellDef="let element">
+            <span class="ip-badge">{{ element.ip }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Host Header Column -->
+        <ng-container matColumnDef="host">
+          <th mat-header-cell *matHeaderCellDef> Host / Domain </th>
+          <td mat-cell *matCellDef="let element" class="host-cell">
+            <mat-icon class="domain-icon">dns</mat-icon> {{ element.host }}
+          </td>
+        </ng-container>
+
+        <!-- Device & Browser Column -->
+        <ng-container matColumnDef="device">
+          <th mat-header-cell *matHeaderCellDef> Device / Client </th>
+          <td mat-cell *matCellDef="let element">
+            <div class="device-info">
+              <mat-icon class="device-icon">{{ getDeviceIcon(element.device) }}</mat-icon>
+              <div>
+                <strong>{{ element.device }}</strong> - {{ element.os }}
+                <div class="sub-text">{{ element.browser }}</div>
+              </div>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Request Method & Path Column -->
+        <ng-container matColumnDef="request">
+          <th mat-header-cell *matHeaderCellDef> Request Endpoint </th>
+          <td mat-cell *matCellDef="let element" class="request-cell">
+            <span class="method-tag" [class]="element.method">{{ element.method }}</span>
+            <span class="url-text">{{ element.url }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Status & Response Time Column -->
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef> Status / Speed </th>
+          <td mat-cell *matCellDef="let element">
+            <span class="status-badge" [class]="getStatusClass(element.statusCode)">
+              {{ element.statusCode }}
+            </span>
+            <span class="speed-text" *ngIf="element.responseTimeMs">{{ element.responseTimeMs }}ms</span>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell empty-cell" [attr.colspan]="displayedColumns.length">
+            No access logs found. Try making requests to xpredictautomation.com or your server IP.
+          </td>
+        </tr>
+      </table>
+    </div>
+  </mat-card>
+</div>

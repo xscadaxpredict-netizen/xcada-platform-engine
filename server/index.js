@@ -38,6 +38,19 @@ process.on('unhandledRejection', (reason, promise) => {
   } catch (e) { console.error('Failed to write crash log', e); }
 });
 
+app.set('trust proxy', true);
+const accessLogService = require('./src/core/accessLog.service');
+
+// Global Access Logger Middleware
+app.use((req, res, next) => {
+  const start = Date.now();
+  res.on('finish', () => {
+    const duration = Date.now() - start;
+    accessLogService.addAccessLog(req, res.statusCode, duration);
+  });
+  next();
+});
+
 // Dynamic Reverse Proxy Middleware for Project Subdomains (HTTP)
 app.use(async (req, res, next) => {
   const projectId = getProjectIdFromHost(req.headers.host);
@@ -75,6 +88,19 @@ app.use(async (req, res, next) => {
 app.use(cors());
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
+
+// --- Access Logs Monitoring Endpoint ---
+app.get('/api/access-logs', (req, res) => {
+  const limit = parseInt(req.query.limit) || 200;
+  const search = req.query.search || '';
+  const data = accessLogService.getAccessLogs(limit, search);
+  res.json(data);
+});
+
+app.delete('/api/access-logs', (req, res) => {
+  accessLogService.clearAccessLogs();
+  res.json({ success: true, message: 'Access logs cleared successfully.' });
+});
 
 // --- Platform Core Services ---
 const authController = require('./src/core/auth/auth.controller');

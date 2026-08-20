@@ -48,6 +48,7 @@ import { ProjectListComponent } from './projects/project-list.component';
 import { ProjectDialogComponent } from './projects/project-dialog.component';
 import { ProjectDetailComponent } from './projects/project-detail/project-detail.component';
 import { ProjectWorkspaceComponent } from './projects/project-workspace/project-workspace.component';
+import { AccessMonitoringComponent } from './access-monitoring/access-monitoring.component';
 
 @NgModule({
     declarations: [
@@ -67,7 +68,8 @@ import { ProjectWorkspaceComponent } from './projects/project-workspace/project-
         ProjectListComponent,
         ProjectDialogComponent,
         ProjectDetailComponent,
-        ProjectWorkspaceComponent
+        ProjectWorkspaceComponent,
+        AccessMonitoringComponent
     ],
     imports: [
         CommonModule,
@@ -110,7 +112,8 @@ import { ProjectWorkspaceComponent } from './projects/project-workspace/project-
         PlatformLayoutComponent,
         OrgCreateDialogComponent,
         UserDetailComponent,
-        ConfirmDialogComponent
+        ConfirmDialogComponent,
+        AccessMonitoringComponent
     ]
 })
 export class PlatformModule { }

@@ -63,4 +63,12 @@ export class PlatformService {
     getBrokerCapacity(): Observable<any> {
         return this.http.get<any>('/api/org-subscriptions/capacity');
     }
+
+    getAccessLogs(limit: number = 200, search: string = ''): Observable<any> {
+        return this.http.get<any>(`/api/access-logs?limit=${limit}&search=${encodeURIComponent(search)}`);
+    }
+
+    clearAccessLogs(): Observable<any> {
+        return this.http.delete<any>('/api/access-logs');
+    }
 }

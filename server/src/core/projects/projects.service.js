@@ -8,7 +8,8 @@
 const fs = require('fs');
 const path = require('path');
 const rbacManager = require('../rbac/rbac.service');
-const prisma = rbacManager.prismaService;
+const { PrismaClient } = require('@prisma/client');
+const prisma = new PrismaClient();
 const orgSubsService = require('../orgSubscriptions/orgSubscriptions.service');
 
 const RUNTIME_DATA_ROOT = path.resolve(__dirname, '../../../../runtime-data');
