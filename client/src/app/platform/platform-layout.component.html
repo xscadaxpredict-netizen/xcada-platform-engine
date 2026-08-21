@@ -11,7 +11,8 @@
         <button mat-button [matMenuTriggerFor]="userMenu" class="user-menu-btn">
             <mat-icon class="user-icon">account_circle</mat-icon>
             <span class="user-name">{{currentUser?.fullName || currentUser?.username || 'User'}}</span>
-            <span class="user-role-badge" *ngIf="currentUser?.orgType">{{currentUser.orgType}}</span>
+            <span class="user-role-badge" *ngIf="isProjectUser">Project User</span>
+            <span class="user-role-badge" *ngIf="!isProjectUser && currentUser?.orgType">{{currentUser.orgType}}</span>
             <mat-icon class="arrow-icon">arrow_drop_down</mat-icon>
         </button>
         <mat-menu #userMenu="matMenu" xPosition="before" class="user-menu-panel">
