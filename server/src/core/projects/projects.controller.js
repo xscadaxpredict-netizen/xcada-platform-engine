@@ -232,7 +232,7 @@ module.exports = {
                 // Generate project-specific JWT
                 let projectPermissions = [];
                 let projectGroups = [];
-                if (actor.orgType === 'provider' || actor.userType === 'platform') {
+                if (actor.userType !== 'project' && (actor.orgType === 'provider' || actor.userType === 'platform')) {
                     // Organization admin or provider gets full access to all projects they can see
                     projectPermissions = ['xcada:view', 'xcada:operate', 'xcada:design', 'xcada:controls', 'project:manage_users'];
                     projectGroups = [-1]; // Admin

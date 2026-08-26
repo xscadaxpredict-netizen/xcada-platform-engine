@@ -60,7 +60,7 @@
             <mat-spinner diameter="40"></mat-spinner>
         </div>
 
-        <mat-card class="premium-project-card" *ngFor="let project of dataSource.data">
+        <mat-card class="premium-project-card" *ngFor="let project of dataSource.data; trackBy: trackProject">
             <mat-card-header class="card-header">
                 <div class="header-content">
                     <mat-card-title class="project-title" [matTooltip]="project.name">{{ project.name }}</mat-card-title>

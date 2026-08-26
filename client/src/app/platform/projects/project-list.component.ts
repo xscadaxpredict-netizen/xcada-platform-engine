@@ -88,9 +88,14 @@ export class ProjectListComponent implements OnInit, OnDestroy {
 
         this.projectService.getAll().subscribe({
             next: (projects: any[]) => {
+                // Preserve existing statuses to prevent UI flickering on refresh
+                const existingStatuses = new Map(this.dataSource.data.map(p => [p.id, p.runningStatus]));
+                const existingOutdated = new Map(this.dataSource.data.map(p => [p.id, p.isOutdated]));
+
                 this.dataSource.data = projects.map((p) => ({
                     ...p,
-                    runningStatus: 'loading'
+                    runningStatus: existingStatuses.get(p.id) || 'loading',
+                    isOutdated: existingOutdated.get(p.id) || false
                 }));
 
                 // Fetch real status for each project
@@ -372,5 +377,9 @@ export class ProjectListComponent implements OnInit, OnDestroy {
             },
             error: (err) => this.toastr.error('Failed to update project: ' + (err.error?.message || err.message))
         });
+    }
+
+    trackProject(index: number, project: any): string {
+        return project.id;
     }
 }
