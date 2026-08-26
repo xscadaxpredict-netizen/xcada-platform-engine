@@ -105,9 +105,9 @@ export class ProjectDetailComponent implements OnInit {
 
     get isEngineerRoleSelected() {
         if (this.userSelectionMode === 'create') {
-            return this.getSelectedGroup(this.addUserForm.get('groupId')?.value)?.name?.toLowerCase() === 'engineer';
+            return this.getSelectedGroup(this.addUserForm.get('groupId')?.value)?.name?.toLowerCase().includes('engineer');
         } else {
-            return this.getSelectedGroup(this.selectedExistingGroupId)?.name?.toLowerCase() === 'engineer';
+            return this.getSelectedGroup(this.selectedExistingGroupId)?.name?.toLowerCase().includes('engineer');
         }
     }
 

@@ -89,14 +89,33 @@ export class ProjectListComponent implements OnInit, OnDestroy {
         this.projectService.getAll().subscribe({
             next: (projects: any[]) => {
                 // Preserve existing statuses to prevent UI flickering on refresh
-                const existingStatuses = new Map(this.dataSource.data.map(p => [p.id, p.runningStatus]));
-                const existingOutdated = new Map(this.dataSource.data.map(p => [p.id, p.isOutdated]));
+                const existingData = this.dataSource.data;
+                const newIds = new Set(projects.map(p => p.id));
+                
+                // Remove deleted projects
+                for (let i = existingData.length - 1; i >= 0; i--) {
+                    if (!newIds.has(existingData[i].id)) {
+                        existingData.splice(i, 1);
+                    }
+                }
 
-                this.dataSource.data = projects.map((p) => ({
-                    ...p,
-                    runningStatus: existingStatuses.get(p.id) || 'loading',
-                    isOutdated: existingOutdated.get(p.id) || false
-                }));
+                // Add or update projects
+                projects.forEach(newP => {
+                    const existingP = existingData.find(p => p.id === newP.id);
+                    if (existingP) {
+                        // Update properties, preserve runningStatus
+                        Object.assign(existingP, newP);
+                    } else {
+                        newP.runningStatus = 'loading';
+                        newP.isOutdated = false;
+                        existingData.push(newP);
+                    }
+                });
+
+                // Trigger change detection for table if needed, though ngFor on array mutates work fine
+                // this.dataSource.data = [...existingData]; // Unnecessary if we rely on mutate, but mat-table might need it if we used it. Since we use *ngFor of dataSource.data, mutation is fine.
+                // Wait, to be safe with MatTableDataSource, we should reassign the array reference:
+                this.dataSource.data = [...existingData];
 
                 // Fetch real status for each project
                 this.dataSource.data.forEach(p => {
